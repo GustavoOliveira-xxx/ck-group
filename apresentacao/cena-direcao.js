@@ -188,11 +188,18 @@
      --------------------------------------------------------- */
   let partiu = false;
 
+  let trocouEm = -Infinity;
+
   aoTrocar = (i, antes) => {
-    if (!partiu) return;
+    /* com a vinheta da CK no ar ainda não há slide ativo: a primeira
+       cena entra quando a capa aparecer */
+    if (!partiu || i < 0) return;
     const agora = performance.now() / 1000;
     const cena = cenaDe(i);
     const primeira = antes < 0;
+    trocouEm = agora;
+    /* a entrada da primeira cena não conta na medição de desempenho */
+    if (primeira) medirDesde = Math.max(medirDesde, agora + 3);
 
     trilho.por(cena === "vitrine" ? slides[i].dataset.objeto : null, agora, primeira ? .5 : .3);
     flancoE.por(cena === "capa" ? "ampulheta" : null, agora, primeira ? .55 : .35);
@@ -258,12 +265,19 @@
     return Math.max(1, (leve ? Math.min(base, 1.5) : base) * qualidade);
   };
 
-  let caixa = { x: 0, y: 0, w: 0, h: 0 }, escalaCaixa = 0;
+  let caixa = { x: 0, y: 0, w: 0, h: 0 }, escalaCaixa = 0, nitidezCaixa = 0, folgadaDesde = Infinity;
   const GRADE = 48;
+  /* Teto de pixels do canvas 3D. Na capa as peças ocupam quase a largura
+     do slide (marca, giroscópio e os dois flancos); com a nitidez extra
+     o canvas chegava a 2,6 milhões de pixels, de quatro a oito vezes o
+     dos outros slides, e era isso que fazia a capa e a saída dela
+     travarem. Com o teto, a nitidez extra só entra onde cabe. */
+  const TETO_PIXELS = leve ? 6e5 : 9.5e5;
 
-  /* a caixa só muda de tamanho quando precisa: realocar o canvas a
-     cada quadro custaria mais do que desenhar sobra transparente */
-  const encaixar = (x0, y0, x1, y1) => {
+  /* A caixa cresce na hora, para nenhuma peça ser cortada, mas só
+     encolhe com a cena parada: realocar o canvas no meio de uma troca
+     de slide é um engasgo, e a saída da capa realocava três vezes. */
+  const encaixar = (x0, y0, x1, y1, agora) => {
     const L = window.innerWidth, A = window.innerHeight;
     x0 = Math.max(0, Math.floor(x0 / GRADE) * GRADE);
     y0 = Math.max(0, Math.floor(y0 / GRADE) * GRADE);
@@ -272,12 +286,26 @@
     const c = caixa;
     const cabe = x0 >= c.x && y0 >= c.y && x1 <= c.x + c.w && y1 <= c.y + c.h;
     const folgada = c.w * c.h > (x1 - x0) * (y1 - y0) * 1.8;
-    const k = nitidez();
-    if (cabe && !folgada && k === escalaCaixa) return;
+    if (!folgada) folgadaDesde = Infinity;
+    else if (folgadaDesde === Infinity) folgadaDesde = agora;
+    const parada = agora - trocouEm > 1.6 && agora - folgadaDesde > .5;
+    /* a nitidez só é refeita quando a qualidade muda; a marca flutuando
+       não pode disparar realocação */
+    const qualidadeMudou = nitidez() !== nitidezCaixa;
+    if (cabe && (!folgada || !parada) && (!qualidadeMudou || !parada)) return;
+    if (!cabe && !parada && c.w) {
+      /* crescendo no meio da cena: guarda também o que já existia,
+         para os próximos quadros da troca caberem sem realocar */
+      x0 = Math.min(x0, c.x); y0 = Math.min(y0, c.y);
+      x1 = Math.max(x1, c.x + c.w); y1 = Math.max(y1, c.y + c.h);
+    }
+    folgadaDesde = Infinity;
     caixa = { x: x0, y: y0, w: Math.max(GRADE, x1 - x0), h: Math.max(GRADE, y1 - y0) };
-    escalaCaixa = k;
-    canvas.width = Math.round(caixa.w * k);
-    canvas.height = Math.round(caixa.h * k);
+    nitidezCaixa = nitidez();
+    escalaCaixa = Math.max(1, Math.min(nitidezCaixa, Math.sqrt(TETO_PIXELS / (caixa.w * caixa.h))));
+    const k2 = escalaCaixa;
+    canvas.width = Math.round(caixa.w * k2);
+    canvas.height = Math.round(caixa.h * k2);
     canvas.style.width = caixa.w + "px";
     canvas.style.height = caixa.h + "px";
     canvas.style.transform = `translate3d(${caixa.x}px, ${caixa.y}px, 0)`;
@@ -324,12 +352,14 @@
     const beira = r.right - 13 * s, livre = largura - beira;
     const temTrilho = livre >= 104;
     if (raiz.dataset.trilho !== (temTrilho ? "sim" : "nao")) raiz.dataset.trilho = temTrilho ? "sim" : "nao";
+    let reserva = null;
     if (temTrilho) {
       const un = Math.min(livre / 2.5, r.height / 5.3);
       const x = beira + livre * .5, y = r.top + r.height * .5 + un * .12;
       marcar("--vx", x);
       marcar("--vy", y - CHAO * un);
       marcar("--vu", un);
+      reserva = area({ x, y, un });
       if (!trilho.vazia) cenas.push({ x, y, un, inclina: .2, itens: trilho.itens(agora, bruto, t) });
     } else if (!trilho.vazia) {
       trilho.itens(agora, bruto, t);
@@ -383,11 +413,10 @@
     limpo = false;
 
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const c of comItens) {
-      const a = c.area || area(c);
+    for (const a of [...comItens.map((c) => c.area || area(c)), ...(reserva ? [reserva] : [])]) {
       x0 = Math.min(x0, a[0]); y0 = Math.min(y0, a[1]); x1 = Math.max(x1, a[2]); y1 = Math.max(y1, a[3]);
     }
-    encaixar(x0, y0, x1, y1);
+    encaixar(x0, y0, x1, y1, agora);
     for (const c of comItens) { c.x -= caixa.x; c.y -= caixa.y; }
     motor.quadro(comItens, caixa.w, caixa.h);
 

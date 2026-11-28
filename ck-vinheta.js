@@ -154,7 +154,14 @@
     V.medir();
     V.aoRedimensionar = function () { V.medir(); };
     window.addEventListener('resize', V.aoRedimensionar);
-    V.pular = function (e) { if (e && e.type === 'keydown' && /^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)) return; V.encerrar(260); };
+    V.pular = function (e) {
+      if (e && e.type === 'keydown') {
+        if (/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)) return;
+        // a tecla que pula a vinheta é dela: não chega ao app (numa apresentação, avançaria um slide)
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+      V.encerrar(260);
+    };
     V.m.raiz.addEventListener('pointerdown', V.pular);
     window.addEventListener('keydown', V.pular, true);
     V.seguranca = setTimeout(function () { V.remover(); }, 9000);

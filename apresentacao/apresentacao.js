@@ -803,8 +803,41 @@
   };
 
   atual = primeiroSlide();
-  slides[atual].classList.add("is-ativo");
   atualizarHud();
+
+  /* Com a vinheta da CK tocando, ela é a tela de carga: a da apresentação
+     sai de cena na hora e o primeiro slide espera. Ele só entra quando a
+     vinheta começa a sumir, e um quadro depois, para a primeira pintura do
+     palco não cair no mesmo quadro da animação de entrada. Sem isso a
+     entrada acontecia escondida atrás da vinheta e o slide já aparecia
+     parado. */
+  const vinhetaNoAr = () => document.documentElement.classList.contains("ck-vinheta-ativa");
+  let primeiroVisivel = false;
+
+  const mostrarPrimeiro = () => {
+    if (primeiroVisivel) return;
+    primeiroVisivel = true;
+    slides[atual].classList.add("is-ativo");
+  };
+
+  if (vinhetaNoAr()) {
+    carga?.remove();
+    const revelar = () => {
+      if (!iniciado) iniciar();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        mostrarPrimeiro();
+        contadoresDoSlide(slides[atual]).forEach(rodarContador);
+      }));
+    };
+    const vigia = new MutationObserver(() => {
+      if (vinhetaNoAr()) return;
+      vigia.disconnect();
+      revelar();
+    });
+    vigia.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  } else {
+    mostrarPrimeiro();
+  }
 
   window.addEventListener("hashchange", () => {
     const alvo = primeiroSlide();
@@ -820,7 +853,7 @@
     medir();
     resolverDensidades();
     encerrarCarga();
-    contadoresDoSlide(slides[atual]).forEach(rodarContador);
+    if (primeiroVisivel) contadoresDoSlide(slides[atual]).forEach(rodarContador);
 
     // dica de deslizar, uma única vez por aparelho
     if (modo === "fluido") {

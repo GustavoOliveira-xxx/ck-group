@@ -5,6 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
+  <!-- Vinheta de abertura da CK. Entrar na apresentação toca a vinheta completa;
+       recarregar a página no meio da defesa não toca de novo, para não segurar
+       quem está apresentando. Qualquer tecla ou toque pula. -->
+  <script src="../ck-vinheta.js" data-modo="manual"></script>
+  <script>
+    (() => {
+      let recarga = false;
+      try { recarga = performance.getEntriesByType("navigation")[0].type === "reload"; } catch (e) { /* navegador antigo */ }
+      if (!recarga && window.CKVinheta) window.CKVinheta.tocar({ tipo: "completa" });
+    })();
+  </script>
+
   <title>FinCK · Apresentação · Projeto Interdisciplinar 2026</title>
   <meta name="description"
     content="Apresentação do FinCK, projeto interdisciplinar da Etec Taboão da Serra: pesquisas sobre endividamento, educação financeira e resíduos eletrônicos, aplicação em Taboão da Serra, ODS 12 e o aplicativo em funcionamento.">
