@@ -2875,6 +2875,27 @@ html[data-perf="leve"] .slide.is-ativo [data-bloco] { animation-name: sobe; }
 .deck[data-modo="fluido"] .fim__turma i { display: none; }
 .deck[data-modo="fluido"] .fim__nomes { grid-template-columns: 1fr; }
 
+/* capa no celular: o selo cabe numa linha e, deitado, a marca não toma a tela */
+.deck[data-modo="fluido"] .abre__selo { letter-spacing: .1em; padding-inline: 12px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .deck[data-modo="fluido"] .abre__marca { width: 150px; height: 148px; }
+  .deck[data-modo="fluido"] .abre__logo { width: 130px; }
+}
+
+/* celular: tamanho mínimo de leitura (barras e rolagem ficam em apresentacao.css) */
+.deck[data-modo="fluido"] .topo__indice { font-size: 12.5px; letter-spacing: .14em; }
+.deck[data-modo="fluido"] .fonte,
+.deck[data-modo="fluido"] .lamina__rodape { font-size: 12.5px; line-height: 1.55; }
+.deck[data-modo="fluido"] :is(.coluna-dado__valor, .coluna-dado__rotulo, .percurso__quando, .tomo__autores,
+  .passo, .passo i, .rotulo, .selo-tipo, .abre__selo, .selo-vivo, .mesa__legenda, .selo-ods,
+  .pilhas-serie__eixo i, .regua i, .lamina__titulo small, .abre__ficha span) { font-size: 12.5px; }
+
+/* crédito: o valor em reais ganha a largura que precisa, e a barra encolhe */
+.deck[data-modo="fluido"] .lingote,
+.deck[data-modo="fluido"] .lingotes__escala { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+.deck[data-modo="fluido"] .lingote__valor { font-size: 17px; }
+.deck[data-modo="fluido"] .lingote--total .lingote__valor { font-size: 20px; }
+
 html[data-motion="reduzido"] .slide *,
 html[data-motion="reduzido"] .slide *::before,
 html[data-motion="reduzido"] .slide *::after,

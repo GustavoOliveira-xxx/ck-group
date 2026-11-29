@@ -3534,6 +3534,63 @@ kbd {
   padding: 12px 14px;
 }
 
+/* O quadro tinha altura presa à da tela e overflow: hidden, e o slide é
+   uma grade que estica o quadro até essa altura: no celular o texto
+   passava da borda de baixo e sumia, sem dar para rolar. Aqui o slide
+   vira um bloco que rola e o quadro cresce com o conteúdo. */
+.deck[data-modo="fluido"] .slide { display: block; }
+.deck[data-modo="fluido"] .quadro { overflow: visible; min-height: 100%; }
+
+/* ---------- celular: leitura ----------
+   Barras mais baixas para sobrar tela ao slide, nenhum texto abaixo de
+   12,5 px e nada fixo por cima do conteúdo. */
+.deck[data-modo="fluido"] ~ .botao-ajuda { display: none; }
+
+.deck[data-modo="fluido"] .hud--topo {
+  gap: 10px;
+  padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+}
+.deck[data-modo="fluido"] .hud__marca { gap: 8px; }
+.deck[data-modo="fluido"] .hud__marca img { width: 26px; }
+.deck[data-modo="fluido"] .hud__marca .hud__finck { width: 32px; }
+.deck[data-modo="fluido"] .hud__marca strong { font-size: 13px; }
+.deck[data-modo="fluido"] .hud__fala { padding: 5px 11px; }
+.deck[data-modo="fluido"] .hud__fala-rotulo { display: none; }
+.deck[data-modo="fluido"] .hud__fala-nome { font-size: 13px; }
+
+/* rodapé numa linha só: voltar, avançar, progresso, mapa e número.
+   Cronômetro e notas são ferramentas de quem apresenta no telão. */
+.deck[data-modo="fluido"] .hud--base {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+}
+.deck[data-modo="fluido"] .hud__btn { width: 42px; height: 42px; }
+.deck[data-modo="fluido"] .trilha { order: 0; flex: 1 1 auto; flex-basis: auto; min-width: 0; }
+.deck[data-modo="fluido"] .hud__direita { gap: 6px; flex: none; }
+.deck[data-modo="fluido"] .hud__pill[data-cronometro],
+.deck[data-modo="fluido"] .hud__pill[data-toggle-notas] { display: none; }
+.deck[data-modo="fluido"] .hud__pill { min-height: 42px; padding-inline: 11px; }
+
+/* celular deitado: a altura é curta, então a barra de cima sai */
+@media (orientation: landscape) and (max-height: 520px) {
+  .deck[data-modo="fluido"] .hud--topo { display: none; }
+  /* sem a barra de cima, a grade do deck fica com palco e rodapé */
+  .deck[data-modo="fluido"] { grid-template-rows: 1fr auto; }
+  .deck[data-modo="fluido"] .hud--base { padding-block: 4px calc(4px + env(safe-area-inset-bottom)); }
+  .deck[data-modo="fluido"] .hud__btn,
+  .deck[data-modo="fluido"] .hud__pill { width: 38px; height: 38px; min-height: 38px; }
+  .deck[data-modo="fluido"] .quadro { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+}
+
+
+/* tamanho mínimo de leitura no celular. Ficam de fora só os textos que
+   fazem parte do desenho de uma tela de aplicativo (são ilustração). */
+.deck[data-modo="fluido"] :is(.cab__indice, .fonte, .capa__eyebrow, .selo-vivo, .selo-dado, .selo-dado i, .selo-dado b,
+  .cadeia__num, .cadeia__elo b, .prisma__rotulo, .prisma__nota, .final__rodape, .capa__meta span, .final__equipe span,
+  .calc__campos label, .acoes__lista small, .formulas code) { font-size: 12.5px; }
+.deck[data-modo="fluido"] :is(.cab__indice, .capa__eyebrow) { letter-spacing: .12em; }
+
 /* dica de deslizar, só na primeira vez */
 .dica-toque {
   position: fixed;

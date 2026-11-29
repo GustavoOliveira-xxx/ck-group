@@ -931,6 +931,13 @@ a.canal:active { transform: translateY(5px); box-shadow: 0 1px 0 #3a2f00; }
 .rodape__links a:hover { color: var(--ouro); }
 .rodape__base { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--borda); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 0.82rem; }
 
+/* celular: etiquetas e rótulos nunca abaixo de 12 px */
+@media (max-width: 600px) {
+  .ficha span, .fatos span, .equacao__placa span, .vitrine__estado, .estado, .calc label,
+  .leituras__valores span, .controle__topo span, .separar__topo b, .sessao__topo, .sessao__rodape b,
+  .andamento span, .entregavel__tag, .slide__tag, .tempo__fase, .canal span, .indice { font-size: 12px; }
+}
+
 /* ============================================================
    QUEM PEDIU MENOS MOVIMENTO
    ============================================================ */
