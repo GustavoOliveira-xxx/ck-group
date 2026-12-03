@@ -90,21 +90,29 @@
     raiz.id = 'ck-vinheta';
     raiz.setAttribute('role', 'img');
     raiz.setAttribute('aria-label', 'CK, Conscious Knowledge. Consciência que cria, Conhecimento que transforma.');
+    var estilos = {};
     var html = '<div class="ckv-tela ckv-fundo"></div><div class="ckv-tela ckv-aurora"></div><canvas class="ckv-gr-c"></canvas><div class="ckv-caixa">';
     var pos = function (c) { return 'left:' + pct(c.x - VB.x, VB.w) + ';top:' + pct(c.y - VB.y, VB.h) + ';width:' + pct(c.w, VB.w) + ';height:' + pct(c.h, VB.h); };
     D.ordem.forEach(function (k) {
       if (k === 'credito' && !credito) return;
-      html += '<div class="ckv-l" data-c="' + k + '" style="' + pos(caixaDe(k)) + '"><div class="ckv-i">' + CAM[k].xml + '</div></div>';
+      html += '<div class="ckv-l" data-c="' + k + '"><div class="ckv-i">' + CAM[k].xml + '</div></div>';
+      estilos[k] = pos(caixaDe(k));
       if (k === 'letraK') {
         // faixa de brilho que corre pelo CK, recortada no formato das letras
         var m = 'url(&quot;data:image/svg+xml,' + encodeURIComponent(D.faixaMascara) + '&quot;) 0 0/100% 100% no-repeat';
-        html += '<div class="ckv-l" data-c="faixa" style="' + pos(D.ck) + ';-webkit-mask:' + m + ';mask:' + m + ';overflow:hidden"><div class="ckv-faixa"></div></div>';
+        html += '<div class="ckv-l" data-c="faixa"><div class="ckv-faixa"></div></div>';
+        estilos.faixa = pos(D.ck) + ';-webkit-mask:' + m.replace(/&quot;/g, '"') + ';mask:' + m.replace(/&quot;/g, '"') + ';overflow:hidden';
       }
     });
     html += '</div><canvas class="ckv-frente"></canvas><div class="ckv-tela ckv-clarao"></div>';
     raiz.innerHTML = html;
     var L = {};
-    [].forEach.call(raiz.querySelectorAll('.ckv-l'), function (el) { L[el.getAttribute('data-c')] = { o: el, i: el.firstChild }; });
+    // posições aplicadas pelo CSSOM, e não como atributo no HTML: funciona com CSP sem 'unsafe-inline'
+    [].forEach.call(raiz.querySelectorAll('.ckv-l'), function (el) {
+      var c = el.getAttribute('data-c');
+      if (estilos[c]) el.style.cssText = estilos[c];
+      L[c] = { o: el, i: el.firstChild };
+    });
     // estado de repouso das camadas de brilho
     L.olhosBrilho.i.style.opacity = '0'; L.ckBrilho.o.style.opacity = '.55';
     return { raiz: raiz, L: L, caixa: raiz.querySelector('.ckv-caixa'), aurora: raiz.querySelector('.ckv-aurora'), clarao: raiz.querySelector('.ckv-clarao'),
@@ -165,16 +173,50 @@
     V.m.raiz.addEventListener('pointerdown', V.pular);
     window.addEventListener('keydown', V.pular, true);
     V.seguranca = setTimeout(function () { V.remover(); }, 9000);
-    V.roteiro();
-    V.raf = rafOriginal(function (t) { V.quadro(t); });
+    var comecou = false;
+    V.m.caixa.style.visibility = 'hidden';
+    var comecar = function () {
+      if (comecou || V.fim) return; comecou = true;
+      V.roteiro();
+      V.m.caixa.style.visibility = '';
+      V.raf = rafOriginal(function (t) { V.quadro(t); });
+    };
+    // espera as camadas virarem imagem na resolução da tela (no máximo 700 ms; depois segue com o vetor)
+    V.prerender().then(comecar, comecar);
+    setTimeout(comecar, 700);
   }
+  // Cada camada é desenhada uma vez numa imagem do tamanho real que vai ocupar na tela (já contando
+  // a densidade de pixels e o quanto ela cresce na animação). Sem isso, o navegador às vezes mostra
+  // uma versão de baixa resolução do vetor enquanto termina de desenhá-lo, e a vinheta parece pixelada.
+  Vinheta.prototype.prerender = function () {
+    var V = this, dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var cresce = { letraC: 1.45, letraK: 1.45, ckBrilho: 1.15 };
+    var tarefas = [];
+    Object.keys(V.m.L).forEach(function (nome) {
+      var l = V.m.L[nome], svg = l.i && l.i.querySelector('svg');
+      if (!svg || !CAM[nome]) return;
+      var r = l.o.getBoundingClientRect();
+      var esc = dpr * (cresce[nome] || 1);
+      var w = Math.max(1, Math.min(4096, Math.round(r.width * esc))), h = Math.max(1, Math.min(4096, Math.round(r.height * esc)));
+      var img = new Image();
+      img.decoding = 'async';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CAM[nome].xml.replace('<svg ', '<svg width="' + w + '" height="' + h + '" '));
+      tarefas.push((img.decode ? img.decode() : new Promise(function (ok, erro) { img.onload = ok; img.onerror = erro; })).then(function () {
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
+        c.setAttribute('aria-hidden', 'true');
+        svg.parentNode.replaceChild(c, svg);
+      }).catch(function () {}));
+    });
+    return Promise.all(tarefas);
+  };
   Vinheta.prototype.medir = function () {
     var V = this, r = V.m.caixa.getBoundingClientRect(), W = innerWidth, H = innerHeight;
     V.k = r.width / VB.w; V.bx = r.left; V.by = r.top; V.W = W; V.H = H;
-    V.dpr = V.baixo ? .75 : 1;   // partículas são brilhos suaves: resolução baixa basta e poupa a GPU
+    V.dpr = Math.min(window.devicePixelRatio || 1, V.baixo ? 1.5 : 2);   // faíscas e raios elétricos nítidos na tela do aparelho
     V.m.frente.width = Math.round(W * V.dpr); V.m.frente.height = Math.round(H * V.dpr);
     // raios de luz: tela 4x menor, esticada pela GPU (são suaves, a perda de definição não aparece)
-    V.gq = .25; V.m.gr.width = Math.ceil(W * V.gq); V.m.gr.height = Math.ceil(H * V.gq);
+    V.gq = V.baixo ? .35 : .5; V.m.gr.width = Math.ceil(W * V.gq); V.m.gr.height = Math.ceil(H * V.gq);
     var mc = V.pt(MC[0], MC[1]), ck = D.ck, cc = V.pt(ck.x + ck.w / 2, ck.y + ck.h / 2);
     var s = V.m.raiz.style;
     s.setProperty('--mx', mc[0] + 'px'); s.setProperty('--my', mc[1] + 'px');
@@ -376,6 +418,15 @@
   var ativa = null, estilo = null;
   function garantirEstilo() {
     if (estilo) return;
+    // folha construída pelo CSSOM quando o navegador permite (aceita CSP com style-src 'self');
+    // nos demais, a tag <style> de sempre
+    try {
+      if (document.adoptedStyleSheets && typeof CSSStyleSheet === 'function' && CSSStyleSheet.prototype.replaceSync) {
+        estilo = new CSSStyleSheet(); estilo.replaceSync(CSS);
+        document.adoptedStyleSheets = document.adoptedStyleSheets.concat([estilo]);
+        return;
+      }
+    } catch (e) { estilo = null; }
     estilo = document.createElement('style'); estilo.id = 'ck-vinheta-estilo'; estilo.textContent = CSS;
     (document.head || document.documentElement).appendChild(estilo);
   }

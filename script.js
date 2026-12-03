@@ -14,9 +14,13 @@
   const limitar = (v, min, max) => Math.min(max, Math.max(min, v));
   const temIO = "IntersectionObserver" in window;
 
-  /* ---------- vinheta de abertura ---------- */
-  $$("[data-assistir-vinheta]").forEach((botao) => {
-    botao.addEventListener("click", () => window.CKVinheta?.tocar({ tipo: "completa", credito: false }));
+  /* ---------- 3D dos produtos: Zolack (CodeCK) e sino (AutoniCK) ---------- */
+  // cada módulo só busca o Three.js e o modelo quando a seção chega perto da tela
+  $$("[data-zolack]").forEach((el) => {
+    import("./demos/codeck/palco-zolack.js").then((m) => m.montarZolack(el)).catch(() => {});
+  });
+  $$("[data-heroi-sino]").forEach((el) => {
+    import("./demos/autonick/js/ui/sino-hq/heroi-sino.js").then((m) => m.montarHeroiSino(el)).catch(() => {});
   });
 
   /* ---------- topo, menu do celular e seção atual ---------- */
