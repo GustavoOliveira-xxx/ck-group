@@ -128,3 +128,15 @@ export function poseDoLaco(t, { reduzido = false, soUmaVez = false } = {}) {
   const u = ((t % total) + total) % total;
   return u < CICLO_CHAMADO ? trecho(B12F, LACO, u) : trecho(BONG, LACO_LUVA, u - CICLO_CHAMADO);
 }
+
+/*
+ * Site da CK: laço só com "Bong e a luva" (o peteleco "BONG!"), com descanso curto, para a cena aparecer logo
+ * e repetir sem longos quadros parados. Usado quando o palco tem data-cena="luva" e a luva carregou.
+ */
+const LACO_SO_LUVA = Object.freeze({ cena: BONG.dur, pausaFinal: 0.7, retorno: 0.6 });
+export const CICLO_SO_LUVA = LACO_SO_LUVA.cena + LACO_SO_LUVA.pausaFinal + LACO_SO_LUVA.retorno;
+export const temLuva = () => Boolean(defLuva);
+export function poseSoLuva(t, { reduzido = false } = {}) {
+  AMBIENTE.reduzido = reduzido;
+  return trecho(BONG, LACO_SO_LUVA, ((t % CICLO_SO_LUVA) + CICLO_SO_LUVA) % CICLO_SO_LUVA);
+}

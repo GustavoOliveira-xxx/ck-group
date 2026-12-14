@@ -1,6 +1,6 @@
 # Relatório de alterações da apresentação FinCK
 
-Data: 9 de novembro de 2026. Escopo autorizado: somente a pasta `apresentacao/` do repositório `ck-group`. A documentação ABNT foi declarada pronta pelo grupo e não fez parte desta etapa.
+Data: 9 de novembro de 2026. Escopo autorizado: somente a pasta `apresentacao/` do repositório `ck-group`. A documentação ABNT foi declarada pronta pelo autor e não fez parte desta etapa.
 
 ## Arquivos
 
@@ -22,7 +22,7 @@ A apresentação continua com 14 telas: capa, 12 itens e agradecimento. Os atalh
 
 | Tela | Item | Antes | Agora |
 |---|---|---|---|
-| 1 | Capa | “Apresentação de defesa” | “Projeto Interdisciplinar · 2026”; grupo Conscious Knowledge · 2º C na ficha da capa |
+| 1 | Capa | “Apresentação de defesa” | “Projeto Interdisciplinar · 2026”; autor Gustavo Oliveira dos Santos · 2º C na ficha da capa |
 | 2 | 01 | Tema, problema e hipóteses | Introdução, tema e objetivo; nota sobre a ODS 12 |
 | 3 | 02 | CNC de julho (82,0%) e setembro; barras por renda e cartão | CNC de outubro: 81,6% endividadas e 29,3% em atraso; série jul./set./out. em escala 0–100%; quadro com os dois conceitos |
 | 4 | 03 | Curva de juros sem teto e inadimplência (Serasa, CNDL, BCB) | Regra do Banco Central: R$ 1.000 → até R$ 2.000, com o alcance da regra; ligação com a simulação do FinCK. A curva ficou só nas notas, identificada como simulação |
@@ -119,4 +119,4 @@ Conferências feitas antes desta declaração: o `git status` do `ck-group` list
 
 “O repositório finck-app, o aplicativo principal, o banco Supabase, as APIs, as configurações de produção e as funcionalidades do FinCK não foram alterados. As mudanças realizadas ficaram restritas à apresentação do projeto no CK Group e à documentação acadêmica.”
 
-Observação: nesta etapa, a documentação acadêmica alterada foi a da pasta `apresentacao/` (roteiro, registro de fontes e este relatório). O documento ABNT não foi editado, porque o grupo informou que ele já está pronto.
+Observação: nesta etapa, a documentação acadêmica alterada foi a da pasta `apresentacao/` (roteiro, registro de fontes e este relatório). O documento ABNT não foi editado, porque o autor informou que ele já está pronto.

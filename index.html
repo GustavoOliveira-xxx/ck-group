@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Vinheta de abertura da CK (gerada em marca/). No site da própria CK, sem "Uma produção de". -->
-  <script src="ck-vinheta.js" data-credito="nao"></script>
+  <script src="ck-vinheta.js" data-credito="nao" data-modo="manual"></script>
   <script>document.documentElement.classList.add("js");</script>
 
   <title>Conscious Knowledge | Consciência que cria, Conhecimento que transforma</title>
@@ -16,29 +16,34 @@
   <link rel="apple-touch-icon" href="midia/icone-ck-180.png">
 
   <meta name="description"
-    content="Consciência que cria, Conhecimento que transforma. A Conscious Knowledge cria produtos digitais com propósito: FinCK, DynamiCK, SynCK, CodeCK e AutoniCK, em fase de testes.">
-  <meta name="author" content="Conscious Knowledge">
+    content="Consciência que cria, Conhecimento que transforma. A Conscious Knowledge, criada por Gustavo Oliveira, assina sete produtos digitais: FinCK, DynamiCK, SynCK, CodeCK, AutoniCK, ConneCK e CK Product Maker.">
+  <meta name="author" content="Gustavo Oliveira dos Santos, Conscious Knowledge">
   <meta name="theme-color" content="#050407">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Conscious Knowledge | Consciência que cria, Conhecimento que transforma">
   <meta property="og:description"
-    content="Finanças conscientes, estudo adaptativo, agenda compartilhada e programação em sessões curtas: FinCK, DynamiCK, SynCK e CodeCK. Em testes, AutoniCK.">
+    content="Finanças conscientes, estudo adaptativo, agenda compartilhada, programação em sessões curtas, gestão de pequenos negócios, escola conectada e projetos especificados do zero: os sete produtos da CK.">
   <meta property="og:image" content="midia/ck-og.jpg">
   <meta property="og:locale" content="pt_BR">
 
   <link rel="preload" href="fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="visual.css">
+  <link rel="modulepreload" href="demos/vendor/three/three.module.min.js">
 
   <script src="ck-emblema.js" defer></script>
   <script src="ck-3d.js" defer></script>
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ponto"></span><span class="cursor__anel"></span></div>
   <div class="progresso" aria-hidden="true"><span data-progresso></span></div>
 
   <!-- ================= TOPO ================= -->
@@ -55,10 +60,9 @@
       <ul>
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#produtos">Produtos</a></li>
-        <li><a href="#identidade">Identidade</a></li>
         <li><a href="#entrega">Projeto</a></li>
         <li><a href="#apresentacoes">Apresentações</a></li>
-        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#autor">Autor</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
       <ul class="menu__produtos" aria-label="Produtos">
@@ -67,6 +71,8 @@
         <li><a href="#synck">SynCK</a></li>
         <li><a href="#codeck">CodeCK</a></li>
         <li><a href="#autonick">AutoniCK</a></li>
+        <li><a href="#conneck">ConneCK</a></li>
+        <li><a href="#product-maker">Product Maker</a></li>
       </ul>
     </nav>
 
@@ -79,84 +85,96 @@
 
   <main id="conteudo">
 
-    <!-- ================= INÍCIO ================= -->
-    <section class="inicio" id="inicio" data-inicio>
-      <div class="inicio__fundo" aria-hidden="true">
-        <span class="inicio__clarao"></span>
-        <span class="inicio__piso"><i></i></span>
-      </div>
+    <!-- ================= INÍCIO: o cosmos da CK ================= -->
+    <section class="cosmos" id="inicio" data-cosmos aria-labelledby="titulo-inicio">
+      <div class="cosmos__palco">
+        <div class="cosmos__fundo" aria-hidden="true"></div>
+        <canvas class="cosmos__tela" data-cosmos-tela aria-hidden="true"></canvas>
+        <img class="cosmos__reserva" src="midia/ck-logo.svg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
+        <div class="cosmos__moldura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-      <div class="inicio__grade caixa">
-        <div class="inicio__texto">
-          <p class="selo-vivo" data-revelar><span></span>Estúdio de tecnologia criativa · Brasil</p>
+        <div class="cosmos__ato cosmos__ato--1 is-ativo" data-ato="1">
+          <div class="caixa">
+            <div class="cosmos__texto">
+              <p class="selo-vivo" data-entra><span></span>Estúdio de tecnologia criativa · Brasil</p>
+              <p class="cosmos__assinatura" data-entra>Conscious Knowledge</p>
+              <h1 id="titulo-inicio">
+                <span class="linha"><span data-entra>Consciência que cria,</span></span>
+                <span class="linha linha--ouro"><span data-entra>Conhecimento que transforma.</span></span>
+              </h1>
+              <p class="inicio__gira" data-entra>
+                Transformamos conhecimento em
+                <span class="gira" data-gira aria-live="off">
+                  <span class="gira__palavra is-ativa">soluções conscientes</span>
+                  <span class="gira__palavra">decisões melhores</span>
+                  <span class="gira__palavra">tecnologia com propósito</span>
+                  <span class="gira__palavra">aprendizagem adaptativa</span>
+                  <span class="gira__palavra">experiências memoráveis</span>
+                </span>
+              </p>
+              <div class="inicio__acoes" data-entra>
+                <a class="botao botao--ouro" href="#produtos" data-magnetico>
+                  <span>Explorar os produtos</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+                <a class="botao botao--linha" href="#sobre" data-magnetico><span>Conhecer a CK</span></a>
+              </div>
+            </div>
+          </div>
+          <ul class="cosmos__fichas caixa" aria-label="A CK em números">
+            <li data-entra><b>7</b><span>produtos com a assinatura CK</span></li>
+            <li data-entra><b>4</b><span>já no ar</span></li>
+            <li data-entra><b>1</b><span>autor, do conceito ao código</span></li>
+          </ul>
+        </div>
 
-          <p class="inicio__assinatura" data-revelar style="--i:1">Conscious Knowledge</p>
-          <h1 data-revelar style="--i:2">
-            <span class="linha">Consciência que cria,</span>
-            <span class="linha linha--ouro">Conhecimento que transforma.</span>
-          </h1>
-
-          <p class="inicio__gira" data-revelar style="--i:3">
-            Transformamos conhecimento em
-            <span class="gira" data-gira aria-live="off">
-              <span class="gira__palavra is-ativa">soluções conscientes</span>
-              <span class="gira__palavra">decisões melhores</span>
-              <span class="gira__palavra">tecnologia com propósito</span>
-              <span class="gira__palavra">aprendizagem adaptativa</span>
-              <span class="gira__palavra">experiências memoráveis</span>
-            </span>
-          </p>
-
-          <p class="inicio__resumo" data-revelar style="--i:4">
-            Começamos na escola e crescemos para além dela. A CK transforma ideias em produtos com
-            identidade, profundidade e propósito: o <strong>FinCK</strong>, que traduz preço em tempo,
-            o <strong>DynamiCK</strong>, que transforma erros em próximos passos, o
-            <strong>SynCK</strong>, que sincroniza a rotina com quem importa, e o <strong>CodeCK</strong>,
-            que ensina programação em sessões curtas. O <strong>AutoniCK</strong> já está em testes.
-          </p>
-
-          <div class="inicio__acoes" data-revelar style="--i:5">
-            <a class="botao botao--ouro" href="#produtos">
-              <span>Explorar os produtos</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </a>
-            <a class="botao botao--linha" href="#sobre"><span>Conhecer a CK</span></a>
+        <div class="cosmos__ato cosmos__ato--2" data-ato="2">
+          <div class="caixa">
+            <p class="indice"><b>CK</b>A máscara em camadas</p>
+            <p class="cosmos__frase">Clarão, contorno, máscara, faixa e olhos. <em>Cada camada tem um papel</em> e todas juntas formam uma assinatura só.</p>
           </div>
         </div>
 
-        <!-- 3D · A máscara da CK modelada a partir da logo em SVG -->
-        <div class="inicio__palco">
-          <span class="inicio__halo" aria-hidden="true"></span>
-          <div class="palco palco--emblema" data-palco="emblema" role="img" aria-label="Logo da Conscious Knowledge em 3D: a máscara roxa e dourada">
-            <img class="palco__reserva" src="midia/ck-logo.svg" alt="" width="640" height="640" decoding="async" fetchpriority="high">
+        <div class="cosmos__ato cosmos__ato--3" data-ato="3">
+          <div class="caixa">
+            <div class="orbita__texto">
+              <p class="cosmos__frase cosmos__frase--grande">Uma marca, <em>sete produtos</em> em órbita.</p>
+              <div class="orbita__atual" data-orbita-atual style="--c:#fccf02">
+                <span class="orbita__num"><b data-orbita-num>01</b> / 07</span>
+                <strong class="orbita__nome" data-orbita-nome>FinCK</strong>
+                <span class="orbita__desc" data-orbita-desc>Consumo consciente em horas de vida.</span>
+              </div>
+              <ol class="orbita__pontos" aria-hidden="true" data-orbita-pontos><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+            </div>
           </div>
-          <span class="inicio__sombra" aria-hidden="true"></span>
-
-          <div class="ficha ficha--a" aria-hidden="true"><b>5</b><span>produtos com a assinatura CK</span></div>
-          <div class="ficha ficha--b" aria-hidden="true"><b>4</b><span>já no ar</span></div>
+          <ul class="carrossel" aria-label="Os sete produtos da CK" data-carrossel>
+            <li class="carta" style="--c:#fccf02" data-desc="Consumo consciente em horas de vida."><a href="#finck"><img src="midia/logo-finck-480.webp" srcset="midia/logo-finck-360.webp 360w, midia/logo-finck-480.webp 480w, midia/logo-finck-640.webp 640w" sizes="(max-width: 860px) 160px, 240px" alt="" width="480" height="490" decoding="async"><span>Fin<b>CK</b></span></a></li>
+            <li class="carta" style="--c:#2ee88a" data-desc="Estudo adaptativo: cada erro vira o próximo passo."><a href="#dynamick"><img src="midia/logo-dynamick-540.webp" srcset="midia/logo-dynamick-360.webp 360w, midia/logo-dynamick-540.webp 540w, midia/logo-dynamick-720.webp 720w" sizes="(max-width: 860px) 160px, 240px" alt="" width="540" height="360" decoding="async"><span>Dynami<b>CK</b></span></a></li>
+            <li class="carta" style="--c:#6fe3c6" data-desc="Agenda compartilhada, rotina em sincronia."><a href="#synck"><img src="midia/logo-synck-480.webp" alt="" width="480" height="335" decoding="async"><span>Syn<b>CK</b></span></a></li>
+            <li class="carta" style="--c:#d58cff" data-desc="Programação em sessões curtas, com o Zolack."><a href="#codeck"><img src="midia/logo-codeck-720.webp" srcset="midia/logo-codeck-360.webp 360w, midia/logo-codeck-720.webp 720w" sizes="(max-width: 860px) 160px, 240px" alt="" width="720" height="750" decoding="async"><span>Code<b>CK</b></span></a></li>
+            <li class="carta" style="--c:#f5c542" data-desc="Gestão e vitrine para pequenos negócios, com o Bong."><a href="#autonick"><img src="midia/logo-autonick-720.webp" srcset="midia/logo-autonick-360.webp 360w, midia/logo-autonick-720.webp 720w" sizes="(max-width: 860px) 160px, 240px" alt="" width="720" height="757" decoding="async"><span>Autoni<b>CK</b></span></a></li>
+            <li class="carta" style="--c:#38bdf8" data-desc="A escola conectada, com o Senhor ConneCK."><a href="#conneck"><img src="midia/logo-conneck.webp" alt="" width="877" height="900" decoding="async"><span>Conne<b>CK</b></span></a></li>
+            <li class="carta" style="--c:#dc9df4" data-desc="Da ideia ao projeto especificado."><a href="#product-maker"><img src="midia/logo-ck-origem-480.webp" srcset="midia/logo-ck-origem-360.webp 360w, midia/logo-ck-origem-480.webp 480w, midia/logo-ck-origem-720.webp 720w" sizes="(max-width: 860px) 110px, 160px" alt="" width="480" height="720" decoding="async"><span>CK Product <b>Maker</b></span></a></li>
+          </ul>
         </div>
-      </div>
 
-      <ul class="fatos caixa" aria-label="Destaques institucionais">
-        <li data-revelar><span>Foco</span><strong>Inovação responsável</strong><p>Tecnologia que resolve problema real, sem manipular quem usa.</p></li>
-        <li data-revelar style="--i:1"><span>Ecossistema</span><strong>FinCK · DynamiCK · SynCK · CodeCK</strong><p>Finanças, estudo, agenda compartilhada e programação.</p></li>
-        <li data-revelar style="--i:2"><span>Em testes</span><strong>AutoniCK</strong><p>Gestão e vitrine para pequenos negócios, na reta final.</p></li>
-        <li data-revelar style="--i:3"><span>Origem</span><strong>Etec Taboão da Serra</strong><p>Nasceu como projeto escolar e virou marca.</p></li>
-      </ul>
+        <a class="cosmos__rolar" href="#sobre"><span>Role para atravessar</span><i aria-hidden="true"></i></a>
+        <div class="cosmos__barra" aria-hidden="true"><span data-cosmos-barra></span></div>
+      </div>
     </section>
 
     <!-- ================= FAIXAS ================= -->
     <div class="faixas" aria-hidden="true" data-faixas>
       <div class="faixa faixa--ouro">
         <div class="faixa__trilho">
-          <span>Conhecimento consciente</span><i></i><span>Preço em tempo de vida</span><i></i><span>Erro vira próximo passo</span><i></i><span>Rotina em sincronia</span><i></i><span>Código em sessões curtas</span><i></i>
-          <span>Conhecimento consciente</span><i></i><span>Preço em tempo de vida</span><i></i><span>Erro vira próximo passo</span><i></i><span>Rotina em sincronia</span><i></i><span>Código em sessões curtas</span><i></i>
+          <span>Conhecimento consciente</span><i></i><span>Preço em tempo de vida</span><i></i><span>Erro vira próximo passo</span><i></i><span>Rotina em sincronia</span><i></i><span>Código em sessões curtas</span><i></i><span>Escola conectada</span><i></i><span>Ideia vira projeto</span><i></i>
+          <span>Conhecimento consciente</span><i></i><span>Preço em tempo de vida</span><i></i><span>Erro vira próximo passo</span><i></i><span>Rotina em sincronia</span><i></i><span>Código em sessões curtas</span><i></i><span>Escola conectada</span><i></i><span>Ideia vira projeto</span><i></i>
         </div>
       </div>
       <div class="faixa faixa--roxa">
         <div class="faixa__trilho">
-          <span>FinCK</span><i></i><span>DynamiCK</span><i></i><span>SynCK</span><i></i><span>CodeCK</span><i></i><span>AutoniCK</span><i></i><span>Consciência que cria</span><i></i><span>Conhecimento que transforma</span><i></i>
-          <span>FinCK</span><i></i><span>DynamiCK</span><i></i><span>SynCK</span><i></i><span>CodeCK</span><i></i><span>AutoniCK</span><i></i><span>Consciência que cria</span><i></i><span>Conhecimento que transforma</span><i></i>
+          <span>FinCK</span><i></i><span>DynamiCK</span><i></i><span>SynCK</span><i></i><span>CodeCK</span><i></i><span>AutoniCK</span><i></i><span>ConneCK</span><i></i><span>Product Maker</span><i></i><span>Consciência que cria</span><i></i><span>Conhecimento que transforma</span><i></i>
+          <span>FinCK</span><i></i><span>DynamiCK</span><i></i><span>SynCK</span><i></i><span>CodeCK</span><i></i><span>AutoniCK</span><i></i><span>ConneCK</span><i></i><span>Product Maker</span><i></i><span>Consciência que cria</span><i></i><span>Conhecimento que transforma</span><i></i>
         </div>
       </div>
     </div>
@@ -184,12 +202,14 @@
               marca, processo, tecnologia, documentação e uma experiência que dá vontade de explorar.
             </p>
             <p>
-              A iniciativa foi idealizada por <strong>Gustavo Oliveira dos Santos</strong>. O
+              A CK é idealizada e construída por <strong>Gustavo Oliveira dos Santos</strong>. O
               <strong>FinCK</strong> consolidou a primeira fase ao levar consciência para decisões
               financeiras. O <strong>DynamiCK</strong> abriu a segunda: aprendizagem adaptativa e espaço
               para projetos que não precisam nascer dentro da escola. Depois veio o
               <strong>SynCK</strong>, a agenda compartilhada, e o <strong>CodeCK</strong>, que ensina
-              programação em sessões curtas. Agora o <strong>AutoniCK</strong> está em fase de testes.
+              programação em sessões curtas. O <strong>AutoniCK</strong> está em fase de testes, e o
+              <strong>ConneCK</strong> e o <strong>CK Product Maker</strong> levam a marca para a escola e para
+              a criação de novos produtos.
             </p>
             <p>
               O objetivo continua simples e exigente: desenvolver soluções tecnológicas úteis,
@@ -246,62 +266,95 @@
           <p class="indice" data-revelar><b>02</b>Produtos CK</p>
           <h2 data-revelar style="--i:1">Uma marca, <em>vários produtos.</em></h2>
           <p class="cabeca__sub" data-revelar style="--i:2">
-            Cada produto tem nome, cara e jeito próprios, mas todos carregam o CK no fim do nome e
+            Sete produtos, cada um com nome, cara e jeito próprios. Todos carregam o CK no nome e
             o mesmo compromisso: consciência que cria, conhecimento que transforma.
           </p>
         </header>
 
         <ul class="vitrine">
-          <li data-revelar>
-            <a class="vitrine__item" href="#finck" data-inclinar>
-              <span class="vitrine__estado">No ar</span>
-              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-finck-240.webp 240w, midia/logo-finck-480.webp 480w" sizes="170px"><img src="midia/logo-finck-300.png" alt="" width="300" height="306" loading="lazy" decoding="async"></picture></span>
+          <li class="vitrine__casa vitrine__casa--finck" data-revelar style="--i:0;--acento:#fccf02">
+            <a class="vitrine__item" href="#finck" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">01</span>
+              <span class="vitrine__estado vitrine__estado--ar">No ar</span>
+              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-finck-240.webp 240w, midia/logo-finck-480.webp 480w" sizes="200px"><img src="midia/logo-finck-300.png" alt="" width="300" height="306" loading="lazy" decoding="async"></picture></span>
               <h3>Fin<b>CK</b></h3>
               <p>Consumo consciente: mostra quanto uma compra custa em dinheiro e em horas da sua vida antes de decidir.</p>
               <span class="vitrine__ir">Conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </a>
           </li>
-          <li data-revelar style="--i:1">
-            <a class="vitrine__item" href="#dynamick" data-inclinar>
-              <span class="vitrine__estado">No ar</span>
+          <li class="vitrine__casa vitrine__casa--dynamick" data-revelar style="--i:1;--acento:#2ee88a">
+            <a class="vitrine__item" href="#dynamick" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">02</span>
+              <span class="vitrine__estado vitrine__estado--ar">No ar</span>
               <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-dynamick-360.webp 360w, midia/logo-dynamick-540.webp 540w" sizes="200px"><img src="midia/logo-dynamick-480.png" alt="" width="480" height="320" loading="lazy" decoding="async"></picture></span>
               <h3>Dynami<b>CK</b></h3>
               <p>Estudo adaptativo para o ENEM: cada erro vira o próximo passo do plano de estudos.</p>
               <span class="vitrine__ir">Conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </a>
           </li>
-          <li data-revelar style="--i:2">
-            <a class="vitrine__item" href="#synck" data-inclinar>
-              <span class="vitrine__estado">No ar</span>
-              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-synck-480.webp" sizes="190px"><img src="midia/logo-synck-480.png" alt="" width="480" height="335" loading="lazy" decoding="async"></picture></span>
+          <li class="vitrine__casa vitrine__casa--synck" data-revelar style="--i:2;--acento:#6fe3c6">
+            <a class="vitrine__item" href="#synck" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">03</span>
+              <span class="vitrine__estado vitrine__estado--ar">No ar</span>
+              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-synck-480.webp 480w" sizes="200px"><img src="midia/logo-synck-480.png" alt="" width="480" height="335" loading="lazy" decoding="async"></picture></span>
               <h3>Syn<b>CK</b></h3>
               <p>Agenda compartilhada: compromissos, tarefas e lembretes sincronizados com quem divide a rotina com você.</p>
               <span class="vitrine__ir">Conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </a>
           </li>
-          <li data-revelar style="--i:3">
-            <a class="vitrine__item vitrine__item--destaque" href="#codeck" data-inclinar>
-              <span class="vitrine__estado vitrine__estado--novo">Novo</span>
-              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-codeck-360.webp 360w, midia/logo-codeck-720.webp 720w" sizes="180px"><img src="midia/logo-codeck-480.png" alt="" width="480" height="500" loading="lazy" decoding="async"></picture></span>
+          <li class="vitrine__casa vitrine__casa--codeck" data-revelar style="--i:3;--acento:#d58cff">
+            <a class="vitrine__item" href="#codeck" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">04</span>
+              <span class="vitrine__estado vitrine__estado--novo">No ar</span>
+              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-codeck-360.webp 360w, midia/logo-codeck-720.webp 720w" sizes="200px"><img src="midia/logo-codeck-480.png" alt="" width="480" height="500" loading="lazy" decoding="async"></picture></span>
               <h3>Code<b>CK</b></h3>
               <p>Programação em sessões curtas: lições, exercícios com código rodando de verdade e revisão no momento certo.</p>
               <span class="vitrine__ir">Conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </a>
           </li>
-          <li data-revelar style="--i:4">
-            <a class="vitrine__item vitrine__item--breve vitrine__item--destaque" href="#autonick" data-inclinar>
+          <li class="vitrine__casa vitrine__casa--autonick" data-revelar style="--i:0;--acento:#f5c542">
+            <a class="vitrine__item" href="#autonick" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">05</span>
               <span class="vitrine__estado vitrine__estado--breve">Em testes</span>
-              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-autonick-360.webp 360w, midia/logo-autonick-720.webp 720w" sizes="180px"><img src="midia/logo-autonick-480.png" alt="" width="480" height="505" loading="lazy" decoding="async"></picture></span>
+              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-autonick-360.webp 360w, midia/logo-autonick-720.webp 720w" sizes="200px"><img src="midia/logo-autonick-480.png" alt="" width="480" height="505" loading="lazy" decoding="async"></picture></span>
               <h3>Autoni<b>CK</b></h3>
               <p>Gestão e vitrine para pequenos negócios: vendas, estoque, financeiro e ordens de serviço, com o cliente acompanhando tudo.</p>
               <span class="vitrine__ir">Ver como está ficando <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li class="vitrine__casa vitrine__casa--conneck" data-revelar style="--i:1;--acento:#38bdf8">
+            <a class="vitrine__item" href="#conneck" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">06</span>
+              <span class="vitrine__estado vitrine__estado--breve">Em desenvolvimento</span>
+              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-conneck.webp 877w" sizes="200px"><img src="midia/logo-conneck.webp" alt="" width="877" height="900" loading="lazy" decoding="async"></picture></span>
+              <h3>Conne<b>CK</b></h3>
+              <p>Plataforma educacional: rotina escolar, orientação acadêmica e oportunidades profissionais, com um ambiente isolado para cada escola.</p>
+              <span class="vitrine__ir">Conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li class="vitrine__casa vitrine__casa--product-maker" data-revelar style="--i:2;--acento:#dc9df4">
+            <a class="vitrine__item" href="#product-maker" data-inclinar data-brilho>
+              <span class="vitrine__aro" aria-hidden="true"></span>
+              <span class="vitrine__num" aria-hidden="true">07</span>
+              <span class="vitrine__estado vitrine__estado--breve">Em desenvolvimento</span>
+              <span class="vitrine__logo"><picture><source type="image/webp" srcset="midia/logo-ck-origem-240.webp 240w, midia/logo-ck-origem-360.webp 360w" sizes="200px"><img src="midia/logo-ck-origem-360.png" alt="" width="1365" height="2048" loading="lazy" decoding="async"></picture></span>
+              <h3>CK Product <b>Maker</b></h3>
+              <p>Transforma uma ideia num projeto completamente especificado, com documentação, identidade visual e tarefas prontas para agentes de IA.</p>
+              <span class="vitrine__ir">Conhecer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </a>
           </li>
         </ul>
       </div>
 
       <!-- ========== FINCK ========== -->
-      <article class="produto caixa" id="finck">
+      <article class="produto caixa" id="finck" data-tema="finck">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>FinCK</span>
         <div class="produto__topo">
           <div class="produto__texto">
             <p class="produto__ordem" data-revelar><b>Produto 01</b><span class="estado estado--ar">Ativo</span></p>
@@ -461,7 +514,7 @@
             <h4 class="titulo-bloco">A tecnologia por trás</h4>
             <p>
               O FinCK foi construído sem framework: HTML semântico, CSS moderno e JavaScript modular,
-              para que cada linha do projeto seja compreendida e defendida pela equipe. A persistência
+              para que cada linha do projeto seja compreendida e defendida pelo autor. A persistência
               usa <strong>Supabase</strong> (PostgreSQL + autenticação), e um <strong>modo demonstração</strong>
               guarda dados de exemplo no próprio navegador, sem cadastro, útil tanto para quem quer
               conhecer o app quanto para a demonstração em sala.
@@ -482,7 +535,8 @@
       </article>
 
       <!-- ========== DYNAMICK ========== -->
-      <article class="produto produto--invertido caixa" id="dynamick">
+      <article class="produto produto--invertido caixa" id="dynamick" data-tema="dynamick">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>DynamiCK</span>
         <div class="produto__topo">
           <div class="produto__texto">
             <p class="produto__ordem" data-revelar><b>Produto 02</b><span class="estado estado--ar">No ar</span></p>
@@ -589,7 +643,8 @@
       </article>
 
       <!-- ========== SYNCK ========== -->
-      <article class="produto caixa" id="synck">
+      <article class="produto caixa" id="synck" data-tema="synck">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>SynCK</span>
         <div class="produto__topo">
           <div class="produto__texto">
             <p class="produto__ordem" data-revelar><b>Produto 03</b><span class="estado estado--ar">Ativo</span></p>
@@ -638,7 +693,8 @@
       </article>
 
       <!-- ========== CODECK ========== -->
-      <article class="produto produto--invertido caixa" id="codeck">
+      <article class="produto produto--invertido caixa" id="codeck" data-tema="codeck">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>CodeCK</span>
         <div class="produto__topo">
           <div class="produto__texto">
             <p class="produto__ordem" data-revelar><b>Produto 04</b><span class="estado estado--novo">Novo</span></p>
@@ -689,7 +745,8 @@
       </article>
 
       <!-- ========== AUTONICK ========== -->
-      <article class="produto caixa" id="autonick">
+      <article class="produto caixa" id="autonick" data-tema="autonick">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>AutoniCK</span>
         <div class="produto__topo">
           <div class="produto__texto">
             <p class="produto__ordem" data-revelar><b>Produto 05</b><span class="estado estado--breve">Em testes</span></p>
@@ -718,7 +775,7 @@
 
           <div class="produto__cena produto__cena--sino" data-revelar>
             <!-- 3D · O sino do AutoniCK, a mesma cena da página inicial do app -->
-            <div class="heroi-sino" data-heroi-sino data-modelo="demos/autonick/assets/sino/autonick-sino-hq.glb">
+            <div class="heroi-sino" data-heroi-sino data-cena="luva" data-modelo="demos/autonick/assets/sino/autonick-sino-hq.glb">
               <div class="heroi-sino__palco">
                 <img class="heroi-sino__poster" src="demos/autonick/assets/sino/autonick-sino-hq-poster.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
               </div>
@@ -734,71 +791,136 @@
           <li class="recurso" data-revelar style="--i:3" data-inclinar><span class="recurso__num">04</span><h5>Confiança e moderação</h5><p>Só empresas aprovadas aparecem, e avaliações, denúncias e contestações passam por moderação.</p></li>
         </ul>
       </article>
-    </section>
 
-    <!-- ================= IDENTIDADE ================= -->
-    <section class="secao secao--roxa identidade" id="identidade">
-      <div class="caixa">
-        <header class="cabeca">
-          <p class="indice" data-revelar><b>03</b>Identidade</p>
-          <h2 data-revelar style="--i:1">Uma <em>marca só,</em> roxa e dourada.</h2>
-        </header>
-
-        <div class="anatomia" data-revelar>
-          <div class="anatomia__cena">
-            <span class="anatomia__halo" aria-hidden="true"></span>
-            <!-- 3D · A máscara nas mãos do visitante -->
-            <div class="palco palco--anatomia" data-palco="anatomia" data-anatomia tabindex="0" role="img"
-              aria-label="Modelo 3D da máscara da CK. Arraste ou use as setas do teclado para girar.">
-              <img class="palco__reserva" src="midia/ck-logo.svg" alt="" width="640" height="640" loading="lazy" decoding="async">
-            </div>
-            <p class="anatomia__dica" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" /></svg>
-              arraste para girar
+      <!-- ========== CONNECK ========== -->
+      <article class="produto produto--invertido caixa" id="conneck" data-tema="conneck">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>ConneCK</span>
+        <div class="produto__topo">
+          <div class="produto__texto">
+            <p class="produto__ordem" data-revelar><b>Produto 06</b><span class="estado estado--breve">Em desenvolvimento</span></p>
+            <h3 class="produto__nome" data-revelar style="--i:1">Conne<b>CK</b><small>plataforma educacional</small></h3>
+            <p class="chamada" data-revelar style="--i:2">
+              A rotina da escola, a orientação e as oportunidades, <strong>ligadas num lugar só.</strong>
             </p>
+            <div data-revelar style="--i:3">
+              <p>
+                O <strong>ConneCK</strong> integra a rotina escolar, a orientação acadêmica e as oportunidades
+                profissionais dos estudantes. Atividades, entregas e correções, comunicados com ciência,
+                calendário, plano de estudos e um mural de oportunidades convivem no mesmo ambiente.
+              </p>
+              <p>
+                Cada instituição tem o seu próprio espaço, independente das outras: toda tabela da escola
+                carrega a identificação dela, e o isolamento é garantido no próprio banco de dados.
+              </p>
+            </div>
+            <ul class="etiquetas" aria-label="Tecnologias" data-revelar style="--i:4">
+              <li>Java 21 e Spring Boot</li><li>React e PWA</li><li>PostgreSQL</li><li>Entrada com MFA</li>
+            </ul>
+            <div class="humores" role="group" aria-label="Humor do Senhor ConneCK, o mascote em 3D" data-revelar style="--i:5">
+              <span class="humores__rotulo">Senhor ConneCK</span>
+              <button type="button" class="humor is-ativo" data-humor="feliz" aria-pressed="true">Feliz</button>
+              <button type="button" class="humor" data-humor="pensando" aria-pressed="false">Pensando</button>
+              <button type="button" class="humor" data-humor="surpreso" aria-pressed="false">Surpreso</button>
+              <button type="button" class="humor" data-humor="falando" aria-pressed="false">Falando</button>
+            </div>
           </div>
 
-          <div class="anatomia__painel">
-            <label class="separar">
-              <span class="separar__topo"><b>Separar as camadas</b><output data-separar-valor>0%</output></span>
-              <input type="range" min="0" max="100" value="0" step="1" data-separar aria-label="Separar as camadas do modelo 3D">
-            </label>
-            <div class="anatomia__botoes">
-              <button class="botao botao--linha botao--p" type="button" data-separar-ir="0">Montada</button>
-              <button class="botao botao--linha botao--p" type="button" data-separar-ir="100">Em camadas</button>
+          <div class="produto__cena produto__cena--rede" data-revelar>
+            <!-- A rede que acende: o Senhor ConneCK em 3D no centro, os módulos em volta e a corrente indo e voltando -->
+            <div class="rede" aria-hidden="true" data-rede>
+              <svg class="rede__fios" viewBox="-200 -200 400 400">
+                <circle class="rede__orbita" r="150" /><circle class="rede__orbita rede__orbita--b" r="98" />
+                <line x1="0" y1="0" x2="0" y2="-150" /><line x1="0" y1="0" x2="130" y2="-75" /><line x1="0" y1="0" x2="130" y2="75" />
+                <line x1="0" y1="0" x2="0" y2="150" /><line x1="0" y1="0" x2="-130" y2="75" /><line x1="0" y1="0" x2="-130" y2="-75" />
+              </svg>
+              <span class="rede__pulso" style="--x:0;--y:-150;--d:0s"></span>
+              <span class="rede__pulso" style="--x:130;--y:-75;--d:.4s"></span>
+              <span class="rede__pulso" style="--x:130;--y:75;--d:.8s"></span>
+              <span class="rede__pulso" style="--x:0;--y:150;--d:1.2s"></span>
+              <span class="rede__pulso" style="--x:-130;--y:75;--d:1.6s"></span>
+              <span class="rede__pulso" style="--x:-130;--y:-75;--d:2s"></span>
+              <span class="rede__no" style="--x:0;--y:-150;--d:0s">Atividades</span>
+              <span class="rede__no" style="--x:130;--y:-75;--d:.4s">Comunicados</span>
+              <span class="rede__no" style="--x:130;--y:75;--d:.8s">Calendário</span>
+              <span class="rede__no" style="--x:0;--y:150;--d:1.2s">Plano de estudos</span>
+              <span class="rede__no" style="--x:-130;--y:75;--d:1.6s">Oportunidades</span>
+              <span class="rede__no" style="--x:-130;--y:-75;--d:2s">Relatórios</span>
             </div>
+            <!-- 3D · O Senhor ConneCK, mascote do app: pisca, fala, mexe as sobrancelhas e o cabelo e olha para o cursor -->
+            <div class="conneck3d" data-conneck>
+              <img class="conneck3d__poster" src="demos/conneck/senhor-conneck-poster.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <canvas class="conneck3d__cena" aria-hidden="true"></canvas>
+            </div>
+            <picture><source type="image/webp" srcset="midia/logo-conneck.webp"><img class="produto__logo" src="midia/logo-conneck.webp" alt="Logo do ConneCK" width="877" height="900" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
 
-            <ol class="camadas" aria-label="Camadas da logo">
-              <li><i style="--cor:#fccf02"></i><b>Clarão</b></li>
-              <li><i style="--cor:#050407"></i><b>Contorno</b></li>
-              <li><i style="--cor:#a308c8"></i><b>Máscara</b></li>
-              <li><i style="--cor:#daa602"></i><b>Faixa</b></li>
-              <li><i style="--cor:#fbf9fc"></i><b>Olhos</b></li>
+        <ul class="quadra">
+          <li class="recurso" data-revelar data-inclinar><span class="recurso__num">01</span><h5>Rotina escolar</h5><p>Atividades, entregas, correções e reenvios, materiais, comunicados com confirmação de ciência e calendário.</p></li>
+          <li class="recurso" data-revelar style="--i:1" data-inclinar><span class="recurso__num">02</span><h5>Orientação acadêmica</h5><p>Objetivos do estudante, diagnóstico, plano de estudos e revisão, com recomendações só a partir de conteúdos validados.</p></li>
+          <li class="recurso" data-revelar style="--i:2" data-inclinar><span class="recurso__num">03</span><h5>Oportunidades</h5><p>Um mural com moderação da CK antes de publicar, expiração automática no fim do prazo e favoritos.</p></li>
+          <li class="recurso" data-revelar style="--i:3" data-inclinar><span class="recurso__num">04</span><h5>Cada escola isolada</h5><p>Segurança em nível de linha forçada no PostgreSQL: uma instituição nunca enxerga os dados de outra.</p></li>
+        </ul>
+      </article>
+
+      <!-- ========== CK PRODUCT MAKER ========== -->
+      <article class="produto caixa" id="product-maker" data-tema="product-maker">
+        <span class="produto__marca-dagua" aria-hidden="true" data-deriva>Maker</span>
+        <div class="produto__topo">
+          <div class="produto__texto">
+            <p class="produto__ordem" data-revelar><b>Produto 07</b><span class="estado estado--breve">Em desenvolvimento</span></p>
+            <h3 class="produto__nome" data-revelar style="--i:1">CK Product <b>Maker</b><small>da ideia ao projeto especificado</small></h3>
+            <p class="chamada" data-revelar style="--i:2">
+              Uma ideia entra. <strong>Sai um projeto pronto para ser implementado.</strong>
+            </p>
+            <div data-revelar style="--i:3">
+              <p>
+                O <strong>CK Product Maker</strong> conduz uma descoberta conversacional, organiza o
+                conhecimento pelo <em>CK Product Engineering Framework</em>, em dez fases, gera a documentação
+                técnica, cuida da identidade visual e entrega um pacote com instruções, prompts e tarefas
+                para agentes de IA como o Claude Code.
+              </p>
+              <p>
+                Nada sugerido é aprovado sozinho. O site é totalmente estático: os projetos ficam no
+                navegador de quem usa, a IA é opcional e, sem ela, um motor local faz todo o fluxo.
+              </p>
+            </div>
+            <ul class="etiquetas" aria-label="Destaques" data-revelar style="--i:4">
+              <li>Dados no navegador</li><li>IA opcional, com a sua chave</li><li>Exporta ZIP, JSON e Markdown</li><li>Modo TCC e custo zero</li>
+            </ul>
+          </div>
+
+          <div class="produto__cena produto__cena--fases" data-revelar>
+            <!-- As dez fases do framework empilhadas em 3D, abrindo em leque com a rolagem -->
+            <ol class="fases" aria-label="As dez fases do CK Product Engineering Framework" data-fases>
+              <li style="--n:0"><b>01</b>Concepção</li>
+              <li style="--n:1"><b>02</b>Descoberta e requisitos</li>
+              <li style="--n:2"><b>03</b>Escopo</li>
+              <li style="--n:3"><b>04</b>Arquitetura</li>
+              <li style="--n:4"><b>05</b>Modelagem</li>
+              <li style="--n:5"><b>06</b>UX e UI</li>
+              <li style="--n:6"><b>07</b>Regras e fluxos</li>
+              <li style="--n:7"><b>08</b>Planejamento</li>
+              <li style="--n:8"><b>09</b>Validação</li>
+              <li style="--n:9"><b>10</b>Pacote final</li>
             </ol>
           </div>
         </div>
 
-        <div class="oficial">
-          <div class="oficial__logo" data-revelar data-inclinar>
-            <picture>
-              <source type="image/webp" srcset="midia/logo-ck-origem-240.webp 240w, midia/logo-ck-origem-360.webp 360w, midia/logo-ck-origem-480.webp 480w, midia/logo-ck-origem-720.webp 720w" sizes="(max-width: 860px) 190px, 250px">
-              <img src="midia/logo-ck-origem-360.png" alt="Logo oficial da Conscious Knowledge" width="1365" height="2048" loading="lazy" decoding="async">
-            </picture>
-          </div>
+        <ul class="numeros">
+          <li data-revelar><strong data-contar="10">10</strong><span>fases do framework</span></li>
+          <li data-revelar style="--i:1"><strong data-contar="19">19</strong><span>documentos no pacote final</span></li>
+          <li data-revelar style="--i:2"><strong data-contar="4">4</strong><span>provedores de IA opcionais</span></li>
+          <li data-revelar style="--i:3"><strong>0</strong><span>servidor: tudo no navegador</span></li>
+        </ul>
 
-          <div class="oficial__texto">
-            <p class="oficial__slogan" data-revelar>Consciência que cria,<br><span>Conhecimento que transforma.</span></p>
-
-            <ul class="cores" aria-label="Cores oficiais" data-revelar style="--i:1">
-              <li style="--cor:#a308c8"><i></i><b>Roxo CK</b><code>#A308C8</code></li>
-              <li style="--cor:#640187"><i></i><b>Roxo profundo</b><code>#640187</code></li>
-              <li style="--cor:#fccf02"><i></i><b>Ouro</b><code>#FCCF02</code></li>
-              <li style="--cor:#050407"><i></i><b>Tinta</b><code>#050407</code></li>
-            </ul>
-
-          </div>
-        </div>
-      </div>
+        <ul class="quadra">
+          <li class="recurso" data-revelar data-inclinar><span class="recurso__num">01</span><h5>Descoberta contextual</h5><p>Cada resposta gera a próxima pergunta, registra conhecimento e aponta lacunas, contradições e riscos.</p></li>
+          <li class="recurso" data-revelar style="--i:1" data-inclinar><span class="recurso__num">02</span><h5>Geradores</h5><p>Arquitetura com stack justificada, modelo de dados com diagrama e SQL inicial, telas, fluxos, critérios de aceite e roadmap.</p></li>
+          <li class="recurso" data-revelar style="--i:2" data-inclinar><span class="recurso__num">03</span><h5>Identity Studio</h5><p>Paleta, tipografia, regras, contraste WCAG e briefings prontos para ferramentas de imagem especializadas.</p></li>
+          <li class="recurso" data-revelar style="--i:3" data-inclinar><span class="recurso__num">04</span><h5>Histórico protegido</h5><p>Cada salvamento vira uma versão com autor e motivo. Restaurar cria uma versão nova: nada é apagado.</p></li>
+        </ul>
+      </article>
     </section>
 
     <!-- ================= PROJETO ================= -->
@@ -807,12 +929,12 @@
         <!-- 3D · Entregas empilhadas -->
         <div class="decor decor--pilha" aria-hidden="true"><span class="pilha3d"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></span></div>
         <header class="cabeca">
-          <p class="indice" data-revelar><b>04</b>Projeto Interdisciplinar</p>
+          <p class="indice" data-revelar><b>03</b>Projeto Interdisciplinar</p>
           <h2 data-revelar style="--i:1">O que <em>entregamos.</em></h2>
           <p class="cabeca__sub" data-revelar style="--i:2">
             O Interdisciplinar não é só um app. É um conjunto de entregas que mostra domínio técnico,
-            organização de equipe e capacidade de defender cada decisão tomada, e o que está pronto,
-            a banca abre daqui mesmo.
+            organização e capacidade de defender cada decisão tomada. O que está pronto, a banca abre
+            daqui mesmo.
           </p>
         </header>
 
@@ -836,13 +958,13 @@
             <span class="entregavel__tag">Marca</span>
             <h3>Identidade visual</h3>
             <p>Logotipo, paleta, tipografia e sistema de componentes aplicados de forma coerente no app e neste site.</p>
-            <div class="entregavel__pe"><span class="estado estado--ar">Entregue</span><a href="#identidade">Ver a identidade <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
+            <div class="entregavel__pe"><span class="estado estado--ar">Entregue</span></div>
           </li>
           <li class="entregavel" data-revelar data-inclinar>
             <span class="entregavel__num" aria-hidden="true">04</span>
             <span class="entregavel__tag">Web</span>
             <h3>Site institucional</h3>
-            <p>Esta página: apresentação da empresa, da equipe e do produto, com demonstração interativa do motor de cálculo.</p>
+            <p>Esta página: apresentação da empresa, do autor e dos produtos, com demonstração interativa do motor de cálculo.</p>
             <div class="entregavel__pe"><span class="estado estado--ar">Entregue</span><a href="#inicio">Você está nele <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
           </li>
           <li class="entregavel" data-revelar style="--i:1" data-inclinar>
@@ -879,7 +1001,7 @@
         <!-- 3D · Telas de apresentação -->
         <div class="decor decor--telas" aria-hidden="true"><span class="tela3d"><i></i><i></i><i></i></span></div>
         <header class="cabeca">
-          <p class="indice" data-revelar><b>05</b>Palco</p>
+          <p class="indice" data-revelar><b>04</b>Palco</p>
           <h2 data-revelar style="--i:1">Apresentações do <em>FinCK.</em></h2>
           <p class="cabeca__sub" data-revelar style="--i:2">
             Duas apresentações, dois momentos. Ambas rodam no navegador, com navegação por teclado
@@ -920,39 +1042,40 @@
       </div>
     </section>
 
-    <!-- ================= EQUIPE ================= -->
-    <section class="secao secao--papel equipe" id="equipe">
+    <!-- ================= AUTOR ================= -->
+    <section class="secao autor" id="autor">
       <div class="caixa">
-        <!-- 3D · Seis integrantes em órbita -->
-        <div class="decor decor--seis" aria-hidden="true"><span class="aro"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></span><span class="aro aro--b"></span><b></b></div>
         <header class="cabeca">
-          <p class="indice" data-revelar><b>06</b>Quem constrói</p>
-          <h2 data-revelar style="--i:1">Seis estudantes, <em>um produto real.</em></h2>
+          <p class="indice" data-revelar><b>05</b>Quem cria</p>
+          <h2 data-revelar style="--i:1">Uma assinatura, <em>um autor.</em></h2>
           <p class="cabeca__sub" data-revelar style="--i:2">
-            Do conceito à defesa. <strong>2º C · M-Tec Informática para Internet</strong>, na Escola
-            Técnica Estadual de Taboão da Serra.
+            Do conceito ao código, da marca à apresentação: a Conscious Knowledge é idealizada e
+            construída por uma pessoa, que nasceu como estudante de <strong>Informática para Internet</strong>
+            na Escola Técnica Estadual de Taboão da Serra.
           </p>
         </header>
 
-        <div class="lider" data-revelar data-inclinar>
-          <picture>
-            <source type="image/webp" srcset="midia/logo-ck-origem-120.webp 120w, midia/logo-ck-origem-240.webp 240w, midia/logo-ck-origem-360.webp 360w" sizes="110px">
-            <img src="midia/logo-ck-origem-360.png" alt="" width="120" height="180" loading="lazy" decoding="async">
-          </picture>
-          <div>
-            <span class="lider__papel">Líder do projeto</span>
+        <div class="autor__cartao" data-revelar data-inclinar data-brilho>
+          <div class="autor__selo" aria-hidden="true">
+            <span class="autor__aro"></span><span class="autor__aro autor__aro--b"></span>
+            <picture>
+              <source type="image/webp" srcset="midia/logo-ck-origem-240.webp 240w, midia/logo-ck-origem-360.webp 360w, midia/logo-ck-origem-480.webp 480w" sizes="160px">
+              <img src="midia/logo-ck-origem-360.png" alt="" width="160" height="240" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div class="autor__texto">
+            <span class="lider__papel">Idealizador e autor</span>
             <h3>Gustavo Oliveira dos Santos</h3>
-            <p>Idealizador da Conscious Knowledge e responsável pela liderança, organização e coordenação geral do projeto.</p>
+            <p>
+              Criou a Conscious Knowledge e assina cada produto da marca: FinCK, DynamiCK, SynCK,
+              CodeCK, AutoniCK, ConneCK e CK Product Maker. Cuida da ideia, da identidade, do produto
+              e do código, sempre com o mesmo compromisso de usar conhecimento com ética e consciência.
+            </p>
+            <ul class="autor__papeis" aria-label="Frentes de trabalho">
+              <li>Ideia</li><li>Marca</li><li>Produto</li><li>Código</li><li>3D e movimento</li>
+            </ul>
           </div>
         </div>
-
-        <ul class="membros">
-          <li class="membro" data-revelar><span class="membro__moeda" aria-hidden="true">É</span><h3>Éric Estrela Vieira</h3><p>Equipe de Desenvolvimento</p></li>
-          <li class="membro" data-revelar style="--i:1"><span class="membro__moeda" aria-hidden="true">G</span><h3>Gabriel Heanna dos Reis</h3><p>Equipe de Desenvolvimento</p></li>
-          <li class="membro" data-revelar style="--i:2"><span class="membro__moeda" aria-hidden="true">P</span><h3>Paulo Henrique de Lima Silva</h3><p>Equipe de Desenvolvimento</p></li>
-          <li class="membro" data-revelar style="--i:3"><span class="membro__moeda" aria-hidden="true">P</span><h3>Pedro Alcantara dos Santos Fialho</h3><p>Equipe de Desenvolvimento</p></li>
-          <li class="membro" data-revelar style="--i:4"><span class="membro__moeda" aria-hidden="true">T</span><h3>Thiago Wilson Vieira Serbino</h3><p>Equipe de Desenvolvimento</p></li>
-        </ul>
       </div>
     </section>
 
@@ -960,10 +1083,10 @@
     <section class="secao secao--ouro contato" id="contato">
       <div class="caixa contato__grade">
         <header class="cabeca">
-          <p class="indice" data-revelar><b>07</b>Fale com a gente</p>
+          <p class="indice" data-revelar><b>06</b>Fale com a CK</p>
           <h2 data-revelar style="--i:1">Tem uma ideia? <em>É só chamar.</em></h2>
           <p class="cabeca__sub" data-revelar style="--i:2">
-            Dúvidas sobre a CK, o FinCK, o DynamiCK, o SynCK, o CodeCK, o AutoniCK ou uma próxima ideia?
+            Dúvidas sobre a CK, o FinCK, o DynamiCK, o SynCK, o CodeCK, o AutoniCK, o ConneCK, o CK Product Maker ou uma próxima ideia?
           </p>
         </header>
 
@@ -1012,16 +1135,17 @@
         <a href="#synck">SynCK</a>
         <a href="#codeck">CodeCK</a>
         <a href="#autonick">AutoniCK</a>
-        <a href="#identidade">Identidade</a>
+        <a href="#conneck">ConneCK</a>
+        <a href="#product-maker">Product Maker</a>
         <a href="#entrega">Entrega</a>
         <a href="#apresentacoes">Apresentações</a>
-        <a href="#equipe">Equipe</a>
+        <a href="#autor">Autor</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
 
     <div class="caixa rodape__base">
-      <p>© 2026 Conscious Knowledge.</p>
+      <p>© 2026 Conscious Knowledge · por Gustavo Oliveira dos Santos.</p>
       <p>Projeto Interdisciplinar · Etec Taboão da Serra · Orientador: Prof. Sullivan Franco.</p>
     </div>
   </footer>

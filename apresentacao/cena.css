@@ -2949,3 +2949,6 @@ html[data-motion="reduzido"] .palco { transition: none !important; }
     filter: none;
   }
 }
+
+/* autor único: o nome fica centralizado */
+.fim__nomes:has(> li:only-child) { grid-template-columns: minmax(0, 520px); justify-content: center; }

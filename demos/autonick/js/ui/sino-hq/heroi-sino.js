@@ -14,7 +14,7 @@
  * encerrado), data-rodando (sim | nao), data-ciclos (ciclos completos), data-t (tempo da cena, em décimos de segundo),
  * data-motivo (quando falha).
  */
-import { LACO, CHAMADO, poseDoLaco, enquadramentoDoLaco, ciclosCompletos, usarLuva } from './animacao-chamado-forja.js';
+import { LACO, CHAMADO, BONG_LUVA, poseDoLaco, enquadramentoDoLaco, ciclosCompletos, usarLuva, temLuva, poseSoLuva, CICLO_SO_LUVA } from './animacao-chamado-forja.js';
 
 const LIMITE_CARGA_MS = 20000;
 const semDecorativas = () => document.documentElement.dataset.animacoes === 'desligadas';
@@ -50,9 +50,9 @@ export function montarHeroiSino(raiz, opcoes = {}) {
         const prazo = setTimeout(() => controle.abort(), LIMITE_CARGA_MS);
         let bytes;
         try {
-          const resposta = await fetch(urlModelo, { signal: controle.signal });
-          if (!resposta.ok) throw new Error(`modelo respondeu ${resposta.status}`);
-          bytes = await resposta.arrayBuffer();
+          // site da CK: comum/glb.js lê o .glb (ou o .glb.js na cópia do visualizador de artefatos)
+          const { lerGLB } = await import('../../../../../comum/glb.js');
+          bytes = await lerGLB(urlModelo, { signal: controle.signal });
         } finally { clearTimeout(prazo); }
         if (est.encerrado) return;
         palco = new PalcoSino({ palco: palcoEl, canvas: cena, camadaHq: hq });
@@ -96,17 +96,28 @@ export function montarHeroiSino(raiz, opcoes = {}) {
     est.ultimo = agora;
     est.t += dt;
     if (est.umaVez && est.t >= LACO.cena + LACO.pausaFinal) { est.t = LACO.cena + LACO.pausaFinal; est.umaVez = false; }
-    definir('ciclos', String(ciclosCompletos(est.t)));
+    definir('ciclos', String(soLuva() ? Math.floor(est.t / CICLO_SO_LUVA) : ciclosCompletos(est.t)));
     const tempo = est.t.toFixed(1); if (raiz.dataset.t !== tempo) definir('t', tempo);
     desenharAgora();
     agendar();
   }
   function desenharAgora() {
     if (!est.palco) return;
+    if (soLuva()) {
+      const pose = poseSoLuva(est.t);
+      est.palco.desenhar(pose, QUADRO_LUVA);
+      posicionarFundo(est.palco.projecao(), pose.impacto || 0);
+      return;
+    }
     const pose = poseDoLaco(est.t, { reduzido: est.reduzido, soUmaVez: est.reduzido });
     est.palco.desenhar(pose, est.reduzido ? CHAMADO.enquadramento : enquadramentoDoLaco(est.t));
     posicionarFundo(est.palco.projecao(), pose.impacto || 0);
   }
+
+  // site da CK (data-cena="luva"): só a cena da luva, em laço curto; com movimento reduzido segue o comportamento padrão
+  // um pouco mais aberto que o do app: no palco redondo do site a luva precisa caber inteira
+  const QUADRO_LUVA = { ...BONG_LUVA.enquadramento, meiaLargura: 2.75, meiaAltura: 2.0, deslocX: 0.5 };
+  function soLuva() { return raiz.dataset.cena === 'luva' && !est.reduzido && temLuva(); }
 
   /* ---------- fundo do herói alinhado ao sino ---------- */
   const heroi = raiz.closest('.heroi') ?? raiz.parentElement;
@@ -115,7 +126,7 @@ export function montarHeroiSino(raiz, opcoes = {}) {
     if (!heroi) return;
     const h = heroi.getBoundingClientRect(), p = palcoEl.getBoundingClientRect();
     if (!h.width || !p.width) return;
-    // sem 3D: a imagem estática ocupa 16–67% × 19–78% do palco (mesma medida do pôster)
+    // sem 3D: a imagem estática ocupa de 16 a 67% por 19 a 78% do palco (mesma medida do pôster)
     const cx = proj ? proj.centro.x / proj.w : 0.415, cy = proj ? proj.centro.y / proj.h : 0.485, cb = proj ? proj.base.y / proj.h : 0.78;
     const x = p.left - h.left + cx * p.width, y = p.top - h.top + cy * p.height, base = p.top - h.top + cb * p.height + p.height * 0.03;
     const chave = `${Math.round(x)}|${Math.round(y)}|${Math.round(base)}|${Math.round(p.width)}`;

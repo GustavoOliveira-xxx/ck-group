@@ -2,44 +2,44 @@
 
 [Baixar o roteiro em PDF](roteiro-finck-8-minutos.pdf)
 
-Conscious Knowledge · 2º C · Técnico em Informática para Internet · Etec Taboão da Serra · Projeto Interdisciplinar 2026
+Conscious Knowledge · Gustavo Oliveira dos Santos · 2º C · Técnico em Informática para Internet · Etec Taboão da Serra · Projeto Interdisciplinar 2026
 
-**Duração-alvo: cerca de 8 minutos.** Fala-base de 7min30s (capa 20 s, doze itens 7min00s, agradecimento 10 s), mais cerca de 20 segundos para as cinco trocas e 10 segundos de margem.
+**Duração-alvo: cerca de 8 minutos.** Fala-base de 7min30s (capa 20 s, doze itens 7min00s, agradecimento 10 s), mais cerca de 30 segundos de margem para respirar entre as partes.
 
-**Única atribuição confirmada: Gustavo Oliveira dos Santos nos itens de conteúdo 01 e 02.** Os responsáveis pelos itens 03 a 12, pela capa e pelo agradecimento estão a definir pelo grupo.
+**Apresentador: Gustavo Oliveira dos Santos, em todas as telas.**
 
 ## Como usar
 
-- Cada integrante apresenta dois itens de conteúdo seguidos. A navegação tem 14 telas: capa, 12 itens e agradecimento. Item 01 = tela 2/14; item 12 = tela 13/14.
+- Os itens de conteúdo vêm em seis blocos de dois. A navegação tem 14 telas: capa, 12 itens e agradecimento. Item 01 = tela 2/14; item 12 = tela 13/14.
 - Fale com naturalidade a partir do texto de **Fala**; não precisa decorar palavra por palavra. **Mensagem**, **Destaque** e **Apontar** servem para o ensaio.
 - Não é preciso ler todos os números dos gráficos. Fale o destaque e aponte o resto.
 - As falas são as mesmas das notas do apresentador (tecla N), extraídas automaticamente dos slides.
 - Use as capturas dos slides. Abra o aplicativo ao vivo apenas se a banca pedir.
 
-## Divisão das falas
+## Blocos da fala
 
-| Responsável | Itens | Tema | Tempo dos dois itens |
+| Bloco | Itens | Tema | Tempo dos dois itens |
 |---|---|---|---|
-| Gustavo Oliveira dos Santos (confirmado) | 01 e 02 | Abertura e problema | 1min05s |
-| A definir | 03 e 04 | Crédito e formação financeira | 1min15s |
-| A definir | 05 e 06 | Meio ambiente e aplicação local | 1min10s |
-| A definir | 07 e 08 | Fundamentação, método e o app | 1min05s |
-| A definir | 09 e 10 | O aplicativo na prática | 1min15s |
-| A definir | 11 e 12 | ODS 12, IA e conclusão | 1min10s |
+| 1 | 01 e 02 | Abertura e problema | 1min05s |
+| 2 | 03 e 04 | Crédito e formação financeira | 1min15s |
+| 3 | 05 e 06 | Meio ambiente e aplicação local | 1min10s |
+| 4 | 07 e 08 | Fundamentação, método e o app | 1min05s |
+| 5 | 09 e 10 | O aplicativo na prática | 1min15s |
+| 6 | 11 e 12 | ODS 12, IA e conclusão | 1min10s |
 
-Capa: responsável a definir, 20 segundos. Agradecimento: responsável a definir, 10 segundos, em nome de todos.
+Capa: 20 segundos. Agradecimento: 10 segundos.
 
 ## Capa
 
-**Tela 1/14 · responsável a definir · 20 segundos**
+**Tela 1/14 · 20 segundos**
 
-Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet. Hoje apresentamos o FinCK, uma aplicação que ajuda a ver o impacto de uma compra antes de decidir. Vamos mostrar o problema, com pesquisas, a aplicação em Taboão da Serra e o aplicativo funcionando.
+Bom dia. Eu sou Gustavo Oliveira, da Conscious Knowledge, do segundo C de Informática para Internet. Hoje apresento o FinCK, uma aplicação que ajuda a ver o impacto de uma compra antes de decidir. Vou mostrar o problema, com pesquisas, a aplicação em Taboão da Serra e o aplicativo funcionando.
 
-**Apontar:** Deixe a capa na tela, cumprimente a banca e avance. Não leia os nomes dos seis integrantes nesta abertura.
+**Apontar:** Deixe a capa na tela, cumprimente a banca e avance.
 
-## Gustavo Oliveira dos Santos
+## Itens 01 e 02 · abertura e problema
 
-**Responsável: Gustavo Oliveira dos Santos (confirmado).** Abertura e problema · tempo-alvo dos dois itens: 1min05s.
+Abertura e problema · tempo-alvo dos dois itens: 1min05s.
 
 ### Item 01 · Introdução, tema e objetivo
 
@@ -55,7 +55,7 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 
 **Possíveis perguntas:**
 
-- *Por que escolheram a ODS 12?* Porque ela trata de consumo e produção responsáveis, que é o tema dado pela escola. O FinCK se alinha às metas 12.5 e 12.8.
+- *Por que escolheu a ODS 12?* Porque ela trata de consumo e produção responsáveis, que é o tema dado pela escola. O FinCK se alinha às metas 12.5 e 12.8.
 - *Qual é o público-alvo?* Jovens no primeiro contato sério com o próprio dinheiro, com ou sem renda fixa.
 
 ### Item 02 · Endividamento das famílias
@@ -77,9 +77,9 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 - *Endividamento é o mesmo que inadimplência?* Não. Endividada tem compromissos a pagar, mesmo que não vencidos; inadimplente está com conta vencida e não paga.
 - *Toda dívida vem de compra por impulso?* Não afirmamos isso. Os dados mostram o tamanho do compromisso, não a causa de cada dívida.
 
-## Itens 03 e 04 · a definir
+## Itens 03 e 04
 
-**Responsável: A definir.** Crédito e formação financeira · tempo-alvo dos dois itens: 1min15s.
+Crédito e formação financeira · tempo-alvo dos dois itens: 1min15s.
 
 ### Item 03 · Crédito e juros
 
@@ -117,9 +117,9 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 - *Dá para comparar essas pesquisas?* Não diretamente: têm períodos, públicos e métodos diferentes. Usamos cada uma para mostrar um aspecto do problema.
 - *O score mede educação financeira?* Não. É pontuação de crédito; aparece só como contexto sobre os jovens (500 contra 542 de média, abril de 2026).
 
-## Itens 05 e 06 · a definir
+## Itens 05 e 06
 
-**Responsável: A definir.** Meio ambiente e aplicação local · tempo-alvo dos dois itens: 1min10s.
+Meio ambiente e aplicação local · tempo-alvo dos dois itens: 1min10s.
 
 ### Item 05 · Consumo e meio ambiente
 
@@ -157,9 +157,9 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 - *Como o FinCK se aplica a Taboão da Serra?* Pela busca de alternativas perto do endereço (conserto, usado, troca, descarte) e pelo Desafio da turma, que propõe cadastrar pontos reais.
 - *A alta densidade prova mais consumo?* Não. A densidade descreve o território; não usamos estatística municipal de endividamento ou impulso.
 
-## Itens 07 e 08 · a definir
+## Itens 07 e 08
 
-**Responsável: A definir.** Fundamentação, método e o app · tempo-alvo dos dois itens: 1min05s.
+Fundamentação, método e o app · tempo-alvo dos dois itens: 1min05s.
 
 ### Item 07 · Fundamentação e metodologia
 
@@ -197,9 +197,9 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 - *O aplicativo está funcional?* Sim. Está publicado, com cadastro e modo de demonstração sem cadastro.
 - *Qual é o diferencial?* Juntar, na hora da compra, horas de trabalho, orçamento, metas, meses seguintes e alternativas de reparo e reuso, sem decidir pela pessoa.
 
-## Itens 09 e 10 · a definir
+## Itens 09 e 10
 
-**Responsável: A definir.** O aplicativo na prática · tempo-alvo dos dois itens: 1min15s.
+O aplicativo na prática · tempo-alvo dos dois itens: 1min15s.
 
 ### Item 09 · FinCK of Reality
 
@@ -234,12 +234,12 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 
 **Possíveis perguntas:**
 
-- *Como sabem que a pessoa economizou?* Não sabemos sozinhos: valor potencial só vira economia confirmada quando a pessoa relata o que aconteceu.
+- *Como você sabe que a pessoa economizou?* Não dá para saber sozinho: valor potencial só vira economia confirmada quando a pessoa relata o que aconteceu.
 - *O Índice FinCK é validado?* É uma regra interna do produto, sem validação psicométrica externa.
 
-## Itens 11 e 12 · a definir
+## Itens 11 e 12
 
-**Responsável: A definir.** ODS 12, IA e conclusão · tempo-alvo dos dois itens: 1min10s.
+ODS 12, IA e conclusão · tempo-alvo dos dois itens: 1min10s.
 
 ### Item 11 · ODS 12, decisões e IA
 
@@ -279,17 +279,17 @@ Bom dia. Somos a Conscious Knowledge, do segundo C de Informática para Internet
 
 ## Agradecimento
 
-**Tela 14/14 · responsável a definir, em nome do grupo · 10 segundos**
+**Tela 14/14 · 10 segundos**
 
-Obrigado pela atenção. Estamos à disposição para as perguntas da banca.
+Obrigado pela atenção. Fico à disposição para as perguntas da banca.
 
-**Apontar:** Mantenha o slide de agradecimento aberto. Não leia os seis nomes nem retome a explicação do projeto.
+**Apontar:** Mantenha o slide de agradecimento aberto. Não retome a explicação do projeto.
 
 Frase na tela: “O futuro também se constrói nas escolhas de hoje.”
 
 ## Respostas preparadas para a banca
 
-**Por que escolheram a ODS 12?**
+**Por que escolheu a ODS 12?**
 
 Porque o tema dado pela escola é o consumo desenfreado e seu impacto na natureza, e a ODS 12 trata de consumo e produção responsáveis. O FinCK se alinha às metas 12.5 (reduzir resíduos por prevenção, reparo e reuso) e 12.8 (informação para estilos de vida sustentáveis). Não dizemos que ele resolve a ODS inteira.
 
@@ -331,11 +331,10 @@ O efeito educativo e ambiental não foi medido; os testes técnicos não comprov
 
 ## Ensaio e operação
 
-1. Combinar os responsáveis pelos cinco pares restantes, pela capa e pelo agradecimento.
-2. Fazer uma rodada completa com cronômetro (tecla T). Se passar de oito minutos, cortar pausas e comentários extras, mantendo as ressalvas.
-3. Uma pessoa controla os slides para todo o grupo. Cada troca leva cerca de quatro segundos, sem nova apresentação pessoal.
-4. Antes da apresentação, testar a tela cheia (tecla F) e deixar o aplicativo aberto em outra aba.
-5. Manter as notas fechadas durante a projeção. N abre notas; R abre referências; setas mudam slides.
+1. Fazer uma rodada completa com cronômetro (tecla T). Se passar de oito minutos, cortar pausas e comentários extras, mantendo as ressalvas.
+2. Controlar os slides pelo teclado ou por um passador, sem pausa longa entre os blocos.
+3. Antes da apresentação, testar a tela cheia (tecla F) e deixar o aplicativo aberto em outra aba.
+4. Manter as notas fechadas durante a projeção. N abre notas; R abre referências; setas mudam slides.
 
 ## Fontes e limites
 

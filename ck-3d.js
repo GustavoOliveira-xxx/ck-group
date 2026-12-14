@@ -10,7 +10,7 @@
    relojoaria: chanfros, serrilhas, engrenagens e ponteiros
    facetados, em ouro polido, laca roxa e tinta preta.
 
-   Uso no HTML:  <div data-palco="emblema|anatomia|relogio|escada|agenda|giroscopio">
+   Uso no HTML:  <div data-palco="emblema|relogio|escada|agenda|giroscopio">
    ============================================================ */
 (() => {
   "use strict";
@@ -449,7 +449,7 @@ void main() {
       this.quadros = 0;
       this.nascimento = 0;
       this.pronto = false;
-      this.estado = { giroY: 0, giroX: 0, velY: 0, velX: 0, explodir: 0, alvoExplodir: 0, arrastando: false, mexeu: 0, rolagem: 0 };
+      this.estado = { giroY: 0, giroX: 0, velY: 0, velX: 0, arrastando: false, mexeu: 0, rolagem: 0 };
       this.cena = CENAS[this.tipo] || CENAS.emblema;
       if (this.cena.preparar) this.cena.preparar(this);
     }
@@ -720,55 +720,6 @@ void main() {
             rotY(t * 0.7 + l.giro), rotX(0.5 + Math.sin(t * 0.45 + l.giro) * 0.4), escalar(l.tam * entrada)), l.mat);
         });
         p.pontos("poeira", t, compor(rotY(t * 0.05 + gy * 0.3), escalar(entrada)), COR_FAISCA, 1);
-      },
-    },
-
-    /* ---- identidade: a peça na mão do visitante, com as camadas separáveis ---- */
-    anatomia: {
-      emblema: true,
-      campo: 1.5,
-      luzFixa: true,
-      preparar(p) {
-        const e = p.estado, el = p.el;
-        e.giroY = -0.5; e.giroX = 0.12;
-        let px = 0, py = 0;
-        el.addEventListener("pointerdown", (ev) => {
-          e.arrastando = true; px = ev.clientX; py = ev.clientY; e.velY = e.velX = 0;
-          el.setPointerCapture && el.setPointerCapture(ev.pointerId);
-          el.classList.add("arrastando");
-        });
-        el.addEventListener("pointermove", (ev) => {
-          if (!e.arrastando) return;
-          const dx = ev.clientX - px, dy = ev.clientY - py; px = ev.clientX; py = ev.clientY;
-          e.velY = dx * 0.011; e.velX = dy * 0.008;
-          e.giroY += e.velY; e.giroX = limitar(e.giroX + e.velX, -1.1, 1.1);
-          e.mexeu = performance.now();
-          acordar();
-        });
-        const soltar = () => { e.arrastando = false; el.classList.remove("arrastando"); };
-        el.addEventListener("pointerup", soltar);
-        el.addEventListener("pointercancel", soltar);
-        el.addEventListener("keydown", (ev) => {
-          const passo = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] }[ev.key];
-          if (!passo) return;
-          ev.preventDefault();
-          e.giroY += passo[0]; e.giroX = limitar(e.giroX + passo[1], -1.1, 1.1); e.mexeu = performance.now();
-          acordar();
-        });
-      },
-      desenhar(p, t, dt) {
-        const e = p.estado;
-        e.explodir += (e.alvoExplodir - e.explodir) * Math.min(1, dt * 7);
-        if (!e.arrastando) {
-          e.giroY += e.velY; e.giroX = limitar(e.giroX + e.velX, -1.1, 1.1);
-          e.velY *= 0.94; e.velX *= 0.9;
-          const parado = performance.now() - e.mexeu > 2600;
-          if (parado && !semMovimento) { e.giroY += dt * 0.32; e.giroX += (0.12 - e.giroX) * dt * 0.8; }
-        }
-        for (let i = 0; i < 12; i++) recuos[i] = AFASTAR[i] * e.explodir * 1.25;
-        const escala = 1.12 - e.explodir * 0.2;
-        const modelo = compor(rotY(e.giroY), rotX(e.giroX), escalar(escala), mover(0, 0, -0.06 - e.explodir * 0.12));
-        desenharEmblema(p, modelo, e.explodir > 0.05 ? [1, 1] : piscar(p, t));
       },
     },
 
@@ -1157,7 +1108,6 @@ void main() {
   /* controles expostos para o resto do site */
   window.CK3D = {
     palco: (el) => [...palcos].find((p) => p.el === el),
-    explodir(el, valor) { const p = this.palco(el); if (p) { p.estado.alvoExplodir = limitar(valor, 0, 1); p.estado.mexeu = performance.now(); acordar(); } },
     rolagem(el, valor) { const p = this.palco(el); if (p) p.estado.rolagem = valor; },
     acordar,
   };

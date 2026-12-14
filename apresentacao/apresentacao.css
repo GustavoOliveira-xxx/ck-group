@@ -5298,3 +5298,7 @@ html[data-perf="leve"] .linhagem__marco { transform: none; }
 
 .selo-dado b { color: var(--yellow-300); font-family: var(--font-mono); }
 .selo-dado i { font-style: normal; color: var(--text-1); }
+
+/* autor único: a lista de créditos centraliza o nome */
+.capa__equipe:has(> li:only-child),
+.final__equipe:has(> li:only-child) { grid-template-columns: 1fr; }

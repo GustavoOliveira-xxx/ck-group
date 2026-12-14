@@ -6,7 +6,7 @@ A numeração dos itens segue o cabeçalho dos slides (01 a 12). A capa é a tel
 
 ## Critério
 
-Os dados externos abaixo formam a base estatística definida pelo grupo antes desta revisão. Eles foram inseridos com seus períodos, públicos e ressalvas, sem nova pesquisa ampla e sem substitutos. Nesta sessão, os sites das fontes estavam fora da rede permitida do ambiente de edição (CNC, BCB e ANBIMA retornaram falha de resolução); por isso, os valores não foram reabertos aqui, e as referências trazem “Acesso em: nov. 2026”. Conferir o dia exato de acesso com a documentação ABNT antes da entrega.
+Os dados externos abaixo formam a base estatística definida pelo autor antes desta revisão. Eles foram inseridos com seus períodos, públicos e ressalvas, sem nova pesquisa ampla e sem substitutos. Nesta sessão, os sites das fontes estavam fora da rede permitida do ambiente de edição (CNC, BCB e ANBIMA retornaram falha de resolução); por isso, os valores não foram reabertos aqui, e as referências trazem “Acesso em: nov. 2026”. Conferir o dia exato de acesso com a documentação ABNT antes da entrega.
 
 “Estimativa”, “projeção”, “autorrelato” e “dado da demonstração” são naturezas diferentes e aparecem identificadas nos slides.
 
@@ -163,11 +163,11 @@ Não foram testados nesta execução o login real, a autorização entre usuári
 
 Esta revisão melhora a rastreabilidade e a precisão das afirmações. Não transforma pesquisas amostrais, estimativas ou registros internos em verdades sem incerteza.
 
-### Roteiro e encerramento do grupo — 28/10/2026
+### Roteiro e encerramento, 28/10/2026
 
-- Organizadas 12 partes de conteúdo, duas por integrante, além da capa e do agradecimento: continuam sendo 14 telas de navegação.
+- Organizadas 12 partes de conteúdo em seis blocos de dois, além da capa e do agradecimento: continuam sendo 14 telas de navegação.
 - O antigo quadro final de resultados foi substituído pelo agradecimento. As verificações técnicas e suas limitações permanecem na metodologia, nas notas e neste relatório.
-- Nomes completos, turma 2º C e curso M-Tec Informática para Internet conferidos na seção Equipe do site da CK. Somente Gustavo Oliveira dos Santos está confirmado nos itens 01 e 02; os responsáveis pelos itens 03 a 12, pela capa e pelo agradecimento estão a definir. A composição da equipe não determina a distribuição das falas nem a autoria histórica de cada funcionalidade.
-- As falas e os tempos-alvo estão em [ROTEIRO-GRUPO.md](ROTEIRO-GRUPO.md) e no [PDF para o grupo](roteiro-finck-8-minutos.pdf). Oito minutos é a meta de ensaio, com 7min20s de fala-base e 40 segundos reservados para trocas e margem.
+- Autor, turma 2º C e curso M-Tec Informática para Internet conferidos no site da CK. Gustavo Oliveira dos Santos apresenta todas as telas.
+- As falas e os tempos-alvo estão em [ROTEIRO-GRUPO.md](ROTEIRO-GRUPO.md) e no [PDF do roteiro](roteiro-finck-8-minutos.pdf). Oito minutos é a meta de ensaio, com 7min20s de fala-base e 40 segundos de margem.
 - Notas dos 12 itens alinhadas às falas do roteiro; explicações detalhadas ficam recolhidas como apoio para as perguntas. Mantidas as distinções entre pesquisas externas, simulações, registros internos e validação com usuários ainda pendente.
 - Conferidos os 14 slides no navegador, os seis nomes do agradecimento, a organização em seis pares de itens, as notas e o encerramento em celular. PDF de oito páginas renderizado e inspecionado visualmente.
